@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recruitment Module Prototype | Lauren &amp; Laura HR Solutions</title>
+
+  <!-- Shared repository CSS placeholders (untouched, ready for future integration) -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+
+  <!-- TEMPORARY CDN: Remove once assets/css/bootstrap.min.css and local JS bundle are populated -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+
+  <!-- Isolated Member 3 Recruitment stylesheet -->
+  <link rel="stylesheet" href="assets/css/recruitment.css" />
+</head>
+<body>
+  <!--
+    Isolated Module Container:
+    When integrating into the shared shell (components/app-shell.html),
+    mount #recruitment-module-root inside the shared content region.
+  -->
+  <main id="recruitment-module-root" class="recruitment-module container-fluid py-4 px-lg-4">
+    <!-- Module Header -->
+    <section class="rec-header-card p-4 mb-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <div class="rec-eyebrow mb-1">Lauren &amp; Laura HR Solutions · Member 3 Prototype</div>
+          <h1 class="h3 fw-bold mb-1">Recruitment &amp; Application Pipeline</h1>
+          <p class="text-secondary mb-0 small">
+            Isolated frontend prototype for Job Openings, Candidate Management, and Pipeline Stage Tracking.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" id="btnNewJobOpening" class="btn btn-outline-primary">
+            + New Job Opening
+          </button>
+          <button type="button" id="btnNewCandidate" class="btn btn-primary">
+            + Add Candidate
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Notification Banner -->
+    <div id="recruitmentAlertHost" class="mb-3" aria-live="polite"></div>
+
+    <!-- KPI Summary Row -->
+    <section class="row g-3 mb-4" aria-label="Recruitment summary metrics">
+      <div class="col-6 col-lg-3">
+        <div class="rec-kpi-card p-3 h-100">
+          <div class="rec-kpi-label mb-1">Open Vacancies</div>
+          <div id="kpiOpenVacancies" class="rec-kpi-value">0</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="rec-kpi-card p-3 h-100">
+          <div class="rec-kpi-label mb-1">Total Candidates</div>
+          <div id="kpiTotalCandidates" class="rec-kpi-value">0</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="rec-kpi-card p-3 h-100">
+          <div class="rec-kpi-label mb-1">Active in Pipeline</div>
+          <div id="kpiActivePipeline" class="rec-kpi-value">0</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="rec-kpi-card p-3 h-100">
+          <div class="rec-kpi-label mb-1">Hired</div>
+          <div id="kpiHiredCount" class="rec-kpi-value">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Tabbed Workspace -->
+    <section class="rec-panel-card">
+      <div class="px-3 pt-2 border-bottom">
+        <ul class="nav nav-tabs rec-tabs" id="recruitmentTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="tab-candidates"
+              data-bs-toggle="tab"
+              data-bs-target="#panel-candidates"
+              type="button"
+              role="tab"
+              aria-controls="panel-candidates"
+              aria-selected="true"
+            >
+              Candidates
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="tab-job-openings"
+              data-bs-toggle="tab"
+              data-bs-target="#panel-job-openings"
+              type="button"
+              role="tab"
+              aria-controls="panel-job-openings"
+              aria-selected="false"
+            >
+              Job Openings
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="tab-pipeline"
+              data-bs-toggle="tab"
+              data-bs-target="#panel-pipeline"
+              type="button"
+              role="tab"
+              aria-controls="panel-pipeline"
+              aria-selected="false"
+            >
+              Application Pipeline
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-content p-3 p-md-4" id="recruitmentTabContent">
+        <!-- 1. Candidate Management Panel -->
+        <div
+          class="tab-pane fade show active"
+          id="panel-candidates"
+          role="tabpanel"
+          aria-labelledby="tab-candidates"
+        >
+          <div class="row g-2 align-items-end mb-3">
+            <div class="col-12 col-md-4">
+              <label for="candidateSearchInput" class="form-label small fw-semibold mb-1">
+                Search Candidates
+              </label>
+              <input
+                type="search"
+                id="candidateSearchInput"
+                class="form-control"
+                placeholder="Search by candidate name or email..."
+              />
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="candidateStatusFilter" class="form-label small fw-semibold mb-1">
+                Application Status
+              </label>
+              <select id="candidateStatusFilter" class="form-select">
+                <option value="ALL">All Statuses</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="candidateJobFilter" class="form-label small fw-semibold mb-1">
+                Job Opening
+              </label>
+              <select id="candidateJobFilter" class="form-select">
+                <option value="ALL">All Job Openings</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-2 d-grid">
+              <button type="button" id="btnResetCandidateFilters" class="btn btn-outline-secondary">
+                Reset Filters
+              </button>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span id="candidateResultCount" class="small text-secondary">Showing 0 candidates</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover rec-table mb-0">
+              <thead>
+                <tr>
+                  <th>Candidate</th>
+                  <th>Job Opening</th>
+                  <th>Experience</th>
+                  <th>Source</th>
+                  <th>Application Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="candidatesTableBody"></tbody>
+            </table>
+          </div>
+          <div id="candidatesEmptyState" class="rec-empty-state d-none">
+            <p class="fw-semibold mb-1">No matching candidates found</p>
+            <p class="small mb-0">Try clearing your search query or adjusting the status and job opening filters.</p>
+          </div>
+        </div>
+
+        <!-- 2. Job Openings Panel -->
+        <div
+          class="tab-pane fade"
+          id="panel-job-openings"
+          role="tabpanel"
+          aria-labelledby="tab-job-openings"
+        >
+          <div class="row g-2 align-items-end mb-3">
+            <div class="col-12 col-md-5">
+              <label for="jobSearchInput" class="form-label small fw-semibold mb-1">
+                Search Job Openings
+              </label>
+              <input
+                type="search"
+                id="jobSearchInput"
+                class="form-control"
+                placeholder="Search by title, code, department, or client..."
+              />
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="jobStatusFilter" class="form-label small fw-semibold mb-1">
+                Vacancy Status
+              </label>
+              <select id="jobStatusFilter" class="form-select">
+                <option value="ALL">All Vacancy Statuses</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-4 d-flex justify-content-md-end align-items-end gap-2">
+              <button type="button" id="btnResetJobFilters" class="btn btn-outline-secondary">
+                Reset
+              </button>
+              <button type="button" id="btnNewJobFromTab" class="btn btn-primary">
+                + Create Job Opening
+              </button>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span id="jobResultCount" class="small text-secondary">Showing 0 job openings</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover rec-table mb-0">
+              <thead>
+                <tr>
+                  <th>Requisition</th>
+                  <th>Department &amp; Client</th>
+                  <th>Location &amp; Type</th>
+                  <th>Vacancies</th>
+                  <th>Applicants</th>
+                  <th>Vacancy Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="jobOpeningsTableBody"></tbody>
+            </table>
+          </div>
+          <div id="jobOpeningsEmptyState" class="rec-empty-state d-none">
+            <p class="fw-semibold mb-1">No job openings match your filters</p>
+            <p class="small mb-0">Adjust your search or create a new job opening.</p>
+          </div>
+        </div>
+
+        <!-- 3. Candidate Application Pipeline Panel -->
+        <div
+          class="tab-pane fade"
+          id="panel-pipeline"
+          role="tabpanel"
+          aria-labelledby="tab-pipeline"
+        >
+          <div class="row g-2 align-items-end mb-3">
+            <div class="col-12 col-md-5">
+              <label for="pipelineSearchInput" class="form-label small fw-semibold mb-1">
+                Filter Pipeline Candidates
+              </label>
+              <input
+                type="search"
+                id="pipelineSearchInput"
+                class="form-control"
+                placeholder="Search pipeline by candidate name or email..."
+              />
+            </div>
+            <div class="col-8 col-md-5">
+              <label for="pipelineJobFilter" class="form-label small fw-semibold mb-1">
+                Filter by Job Opening
+              </label>
+              <select id="pipelineJobFilter" class="form-select">
+                <option value="ALL">All Job Openings</option>
+              </select>
+            </div>
+            <div class="col-4 col-md-2 d-grid">
+              <button type="button" id="btnResetPipelineFilters" class="btn btn-outline-secondary">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div id="pipelineBoard" class="rec-pipeline-board" aria-label="Application pipeline stages"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Candidate Profile Detail Modal -->
+    <div
+      class="modal fade"
+      id="candidateDetailModal"
+      tabindex="-1"
+      aria-labelledby="candidateDetailTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div>
+              <div id="detailCandidateCode" class="small text-secondary fw-semibold"></div>
+              <h2 class="modal-title h5 fw-bold mb-0" id="candidateDetailTitle">Candidate Profile</h2>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="candidateDetailBody"></div>
+          <div class="modal-footer justify-content-between">
+            <button type="button" id="btnEditFromDetail" class="btn btn-outline-primary">
+              Edit Candidate
+            </button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create / Edit Candidate Modal -->
+    <div
+      class="modal fade"
+      id="candidateFormModal"
+      tabindex="-1"
+      aria-labelledby="candidateFormModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg">
+        <form id="candidateForm" class="modal-content" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5 fw-bold" id="candidateFormModalTitle">Add Candidate</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div id="candidateFormError" class="alert alert-danger d-none py-2 small" role="alert"></div>
+            <input type="hidden" id="candidateIdInput" />
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="candidateNameInput" class="form-label fw-semibold">Full Name *</label>
+                <input type="text" id="candidateNameInput" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label for="candidateEmailInput" class="form-label fw-semibold">Email Address *</label>
+                <input type="email" id="candidateEmailInput" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label for="candidatePhoneInput" class="form-label fw-semibold">Phone</label>
+                <input type="text" id="candidatePhoneInput" class="form-control" placeholder="+91-98000-00000" />
+              </div>
+              <div class="col-md-6">
+                <label for="candidateLocationInput" class="form-label fw-semibold">Location</label>
+                <input type="text" id="candidateLocationInput" class="form-control" placeholder="City" />
+              </div>
+              <div class="col-md-6">
+                <label for="candidateCurrentRoleInput" class="form-label fw-semibold">Current Role</label>
+                <input type="text" id="candidateCurrentRoleInput" class="form-control" />
+              </div>
+              <div class="col-md-6">
+                <label for="candidateExpInput" class="form-label fw-semibold">Experience (Years)</label>
+                <input type="number" id="candidateExpInput" class="form-control" min="0" step="0.5" value="0" />
+              </div>
+              <div class="col-md-5">
+                <label for="candidateJobSelect" class="form-label fw-semibold">Job Opening *</label>
+                <select id="candidateJobSelect" class="form-select" required></select>
+              </div>
+              <div class="col-md-4">
+                <label for="candidateStatusSelect" class="form-label fw-semibold">Pipeline Status *</label>
+                <select id="candidateStatusSelect" class="form-select" required></select>
+              </div>
+              <div class="col-md-3">
+                <label for="candidateSourceSelect" class="form-label fw-semibold">Source</label>
+                <select id="candidateSourceSelect" class="form-select">
+                  <option value="Portal">Portal</option>
+                  <option value="Referral">Referral</option>
+                  <option value="Direct">Direct</option>
+                  <option value="Agency">Agency</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="candidateSkillsInput" class="form-label fw-semibold">
+                  Skills <span class="text-secondary fw-normal small">(comma-separated)</span>
+                </label>
+                <input
+                  type="text"
+                  id="candidateSkillsInput"
+                  class="form-control"
+                  placeholder="HTML5, CSS3, JavaScript"
+                />
+              </div>
+              <div class="col-12">
+                <label for="candidateNotesInput" class="form-label fw-semibold">Notes</label>
+                <textarea id="candidateNotesInput" class="form-control" rows="3"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Candidate</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Create / Edit Job Opening Modal -->
+    <div
+      class="modal fade"
+      id="jobOpeningFormModal"
+      tabindex="-1"
+      aria-labelledby="jobOpeningFormModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg">
+        <form id="jobOpeningForm" class="modal-content" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5 fw-bold" id="jobOpeningFormModalTitle">New Job Opening</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div id="jobOpeningFormError" class="alert alert-danger d-none py-2 small" role="alert"></div>
+            <input type="hidden" id="jobOpeningIdInput" />
+
+            <div class="row g-3">
+              <div class="col-md-7">
+                <label for="jobTitleInput" class="form-label fw-semibold">Job Title *</label>
+                <input type="text" id="jobTitleInput" class="form-control" required />
+              </div>
+              <div class="col-md-5">
+                <label for="jobDepartmentInput" class="form-label fw-semibold">Department *</label>
+                <input type="text" id="jobDepartmentInput" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label for="jobClientInput" class="form-label fw-semibold">Client / Business Unit</label>
+                <input type="text" id="jobClientInput" class="form-control" placeholder="e.g., Northstar Logistics" />
+              </div>
+              <div class="col-md-6">
+                <label for="jobLocationInput" class="form-label fw-semibold">Location *</label>
+                <input type="text" id="jobLocationInput" class="form-control" required placeholder="e.g., Bengaluru (Hybrid)" />
+              </div>
+              <div class="col-md-4">
+                <label for="jobEmploymentTypeSelect" class="form-label fw-semibold">Employment Type</label>
+                <select id="jobEmploymentTypeSelect" class="form-select">
+                  <option value="Full-time">Full-time</option>
+                  <option value="Part-time">Part-time</option>
+                  <option value="Contract">Contract</option>
+                  <option value="Internship">Internship</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label for="jobVacancyCountInput" class="form-label fw-semibold">Vacancies *</label>
+                <input type="number" id="jobVacancyCountInput" class="form-control" min="1" step="1" value="1" required />
+              </div>
+              <div class="col-md-4">
+                <label for="jobStatusSelect" class="form-label fw-semibold">Vacancy Status *</label>
+                <select id="jobStatusSelect" class="form-select" required></select>
+              </div>
+              <div class="col-md-12">
+                <label for="jobExperienceRangeInput" class="form-label fw-semibold">Experience Range</label>
+                <input type="text" id="jobExperienceRangeInput" class="form-control" placeholder="e.g., 2 - 5 years" />
+              </div>
+              <div class="col-12">
+                <label for="jobDescriptionInput" class="form-label fw-semibold">Role Summary</label>
+                <textarea id="jobDescriptionInput" class="form-control" rows="3"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Job Opening</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- TEMPORARY CDN: Remove once local Bootstrap JS bundle is added to assets/js/ -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Isolated Member 3 Recruitment Entry Module -->
+  <script type="module" src="assets/js/recruitment/recruitment-app.js"></script>
+</body>
+</html>
