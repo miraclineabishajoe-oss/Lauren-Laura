@@ -1,0 +1,137 @@
+/*
+ * Isolated Departments & Designations Module Stylesheet
+ * Scoped strictly under .org-structure-module so it never collides with global styles.
+ * Uses CSS variables with safe fallbacks so shared tokens from variables.css apply automatically.
+ */
+
+.org-structure-module {
+  --org-bg: var(--bg-page, #f8fafc);
+  --org-surface: var(--bg-surface, #ffffff);
+  --org-surface-muted: var(--bg-muted, #f1f5f9);
+  --org-border: var(--border-color, #e2e8f0);
+  --org-text: var(--text-primary, #0f172a);
+  --org-text-muted: var(--text-secondary, #64748b);
+  --org-primary: var(--color-primary, #1d4ed8);
+  --org-radius: var(--border-radius-md, 0.75rem);
+
+  color: var(--org-text);
+  background-color: var(--org-bg);
+  min-height: 100vh;
+}
+
+.org-structure-module .org-header-card,
+.org-structure-module .org-kpi-card,
+.org-structure-module .org-panel-card {
+  background-color: var(--org-surface);
+  border: 1px solid var(--org-border);
+  border-radius: var(--org-radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.org-structure-module .org-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--org-primary);
+}
+
+.org-structure-module .org-kpi-value {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--org-text);
+}
+
+.org-structure-module .org-kpi-label {
+  font-size: 0.8125rem;
+  color: var(--org-text-muted);
+}
+
+.org-structure-module .org-tabs .nav-link {
+  color: var(--org-text-muted);
+  font-weight: 600;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.75rem 1.125rem;
+}
+
+.org-structure-module .org-tabs .nav-link:hover {
+  color: var(--org-text);
+}
+
+.org-structure-module .org-tabs .nav-link.active {
+  color: var(--org-primary);
+  background-color: transparent;
+  border-bottom-color: var(--org-primary);
+}
+
+.org-structure-module .org-table th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--org-text-muted);
+  background-color: var(--org-surface-muted);
+  border-bottom: 1px solid var(--org-border);
+  white-space: nowrap;
+}
+
+.org-structure-module .org-table td {
+  vertical-align: middle;
+  border-color: var(--org-border);
+}
+
+.org-structure-module .org-code-pill {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  border-radius: 0.375rem;
+  background-color: var(--org-surface-muted);
+  color: var(--org-text);
+  border: 1px solid var(--org-border);
+  white-space: nowrap;
+}
+
+.org-structure-module .org-level-pill {
+  display: inline-block;
+  padding: 0.22rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 0.375rem;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  white-space: nowrap;
+}
+
+.org-structure-module .org-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28em 0.65em;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.org-structure-module .org-badge--active {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.org-structure-module .org-badge--inactive {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.org-structure-module .org-desc-cell {
+  max-width: 280px;
+}
+
+.org-structure-module .org-empty-state {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--org-text-muted);
+}
