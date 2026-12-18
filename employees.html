@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Management Module Prototype | Lauren &amp; Laura HR Solutions</title>
+
+  <!-- Shared repository CSS placeholders (untouched, ready for future integration) -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+
+  <!-- TEMPORARY CDN: Remove once assets/css/bootstrap.min.css and local JS bundle are populated -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+
+  <!-- Isolated Member 3 Employee Management stylesheet -->
+  <link rel="stylesheet" href="assets/css/employees.css" />
+</head>
+<body>
+  <!--
+    Isolated Module Container:
+    When integrating into the shared shell (components/app-shell.html),
+    mount #employees-module-root inside the shared content region.
+  -->
+  <main id="employees-module-root" class="employees-module container-fluid py-4 px-lg-4">
+    <!-- Module Header -->
+    <section class="emp-header-card p-4 mb-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <div class="emp-eyebrow mb-1">Lauren &amp; Laura HR Solutions · Member 3 Prototype</div>
+          <h1 class="h3 fw-bold mb-1">Employee Management &amp; Onboarding</h1>
+          <p class="text-secondary mb-0 small">
+            Isolated frontend prototype for Employee Directory, Profiles, Employment Details, Onboarding, and Documents.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" id="btnAddEmployee" class="btn btn-primary">
+            + Add Employee
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notification Banner -->
+    <div id="employeesAlertHost" class="mb-3" aria-live="polite"></div>
+
+    <!-- KPI Summary Row -->
+    <section class="row g-3 mb-4" aria-label="Employee management summary metrics">
+      <div class="col-6 col-lg-3">
+        <div class="emp-kpi-card p-3 h-100">
+          <div class="emp-kpi-label mb-1">Total Employees</div>
+          <div id="kpiTotalEmployees" class="emp-kpi-value">0</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="emp-kpi-card p-3 h-100">
+          <div class="emp-kpi-label mb-1">Active Employees</div>
+          <div id="kpiActiveEmployees" class="emp-kpi-value">0</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="emp-kpi-card p-3 h-100">
+          <div class="emp-kpi-label mb-1">Currently Onboarding</div>
+          <div id="kpiOnboardingEmployees" class="emp-kpi-value">0</div>
+          <div id="kpiOnboardingTasks" class="small text-secondary mt-1">0 / 0 tasks completed</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="emp-kpi-card p-3 h-100">
+          <div class="emp-kpi-label mb-1">Verified Documents</div>
+          <div id="kpiVerifiedDocs" class="emp-kpi-value">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Tabbed Workspace -->
+    <section class="emp-panel-card">
+      <div class="px-3 pt-2 border-bottom">
+        <ul class="nav nav-tabs emp-tabs" id="employeesTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="tab-directory"
+              data-bs-toggle="tab"
+              data-bs-target="#panel-directory"
+              type="button"
+              role="tab"
+              aria-controls="panel-directory"
+              aria-selected="true"
+            >
+              Employee Directory
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="tab-profiles"
+              data-bs-toggle="tab"
+              data-bs-target="#panel-profiles"
+              type="button"
+              role="tab"
+              aria-controls="panel-profiles"
+              aria-selected="false"
+            >
+              Profiles &amp; Documents
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="tab-onboarding"
+              data-bs-toggle="tab"
+              data-bs-target="#panel-onboarding"
+              type="button"
+              role="tab"
+              aria-controls="panel-onboarding"
+              aria-selected="false"
+            >
+              Onboarding Tracker
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-content p-3 p-md-4" id="employeesTabContent">
+        <!-- 1. Employee Directory Panel -->
+        <div
+          class="tab-pane fade show active"
+          id="panel-directory"
+          role="tabpanel"
+          aria-labelledby="tab-directory"
+        >
+          <div class="row g-2 align-items-end mb-3">
+            <div class="col-12 col-md-4">
+              <label for="directorySearchInput" class="form-label small fw-semibold mb-1">
+                Search Employees
+              </label>
+              <input
+                type="search"
+                id="directorySearchInput"
+                class="form-control"
+                placeholder="Search by employee name or ID (e.g., EMP-2026-001)..."
+              />
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="directoryDeptFilter" class="form-label small fw-semibold mb-1">
+                Department
+              </label>
+              <select id="directoryDeptFilter" class="form-select">
+                <option value="ALL">All Departments</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="directoryStatusFilter" class="form-label small fw-semibold mb-1">
+                Employment Status
+              </label>
+              <select id="directoryStatusFilter" class="form-select">
+                <option value="ALL">All Statuses</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-2 d-grid">
+              <button type="button" id="btnResetDirectoryFilters" class="btn btn-outline-secondary">
+                Reset Filters
+              </button>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span id="directoryResultCount" class="small text-secondary">Showing 0 employees</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover emp-table mb-0">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Department &amp; Designation</th>
+                  <th>Employment Details</th>
+                  <th>Onboarding Progress</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="directoryTableBody"></tbody>
+            </table>
+          </div>
+          <div id="directoryEmptyState" class="emp-empty-state d-none">
+            <p class="fw-semibold mb-1">No matching employees found</p>
+            <p class="small mb-0">Try clearing your search query or adjusting the department and status filters.</p>
+          </div>
+        </div>
+
+        <!-- 2. Employee Profiles, Employment Details & Documents Panel -->
+        <div
+          class="tab-pane fade"
+          id="panel-profiles"
+          role="tabpanel"
+          aria-labelledby="tab-profiles"
+        >
+          <div class="row g-4">
+            <div class="col-12 col-lg-4">
+              <div class="emp-subcard p-3">
+                <label for="profileSearchInput" class="form-label small fw-semibold mb-1">
+                  Select Employee Profile
+                </label>
+                <input
+                  type="search"
+                  id="profileSearchInput"
+                  class="form-control form-control-sm mb-3"
+                  placeholder="Filter list by name or ID..."
+                />
+                <div id="profileSelectorList" class="emp-profile-selector d-flex flex-column gap-2"></div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-8">
+              <div id="profileDetailContainer"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Employee Onboarding Panel -->
+        <div
+          class="tab-pane fade"
+          id="panel-onboarding"
+          role="tabpanel"
+          aria-labelledby="tab-onboarding"
+        >
+          <div class="row g-2 align-items-end mb-3">
+            <div class="col-12 col-md-5">
+              <label for="onboardingSearchInput" class="form-label small fw-semibold mb-1">
+                Search Onboarding Employees
+              </label>
+              <input
+                type="search"
+                id="onboardingSearchInput"
+                class="form-control"
+                placeholder="Search by employee name or ID..."
+              />
+            </div>
+            <div class="col-8 col-md-4">
+              <label for="onboardingProgressFilter" class="form-label small fw-semibold mb-1">
+                Onboarding Completion
+              </label>
+              <select id="onboardingProgressFilter" class="form-select">
+                <option value="ALL">All Employees</option>
+                <option value="IN_PROGRESS">Has Pending Tasks</option>
+                <option value="COMPLETED">100% Completed</option>
+              </select>
+            </div>
+            <div class="col-4 col-md-3 d-grid">
+              <button type="button" id="btnResetOnboardingFilters" class="btn btn-outline-secondary">
+                Reset Filters
+              </button>
+            </div>
+          </div>
+
+          <div id="onboardingCardsContainer" class="row g-3"></div>
+          <div id="onboardingEmptyState" class="emp-empty-state d-none">
+            <p class="fw-semibold mb-1">No onboarding records match your filters</p>
+            <p class="small mb-0">Try resetting the search or completion filter.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add / Edit Employee Profile Modal -->
+    <div
+      class="modal fade"
+      id="employeeFormModal"
+      tabindex="-1"
+      aria-labelledby="employeeFormModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <form id="employeeForm" class="modal-content" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5 fw-bold" id="employeeFormModalTitle">Add Employee</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div id="employeeFormError" class="alert alert-danger d-none py-2 small" role="alert"></div>
+            <input type="hidden" id="employeeIdInput" />
+
+            <h3 class="h6 fw-bold text-secondary text-uppercase small mb-2">Personal &amp; Contact Details</h3>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label for="empFullNameInput" class="form-label fw-semibold">Full Name *</label>
+                <input type="text" id="empFullNameInput" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label for="empWorkEmailInput" class="form-label fw-semibold">Work Email *</label>
+                <input type="email" id="empWorkEmailInput" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label for="empPersonalEmailInput" class="form-label fw-semibold">Personal Email</label>
+                <input type="email" id="empPersonalEmailInput" class="form-control" />
+              </div>
+              <div class="col-md-3">
+                <label for="empPhoneInput" class="form-label fw-semibold">Mobile Phone *</label>
+                <input
+                  type="tel"
+                  id="empPhoneInput"
+                  class="form-control"
+                  inputmode="numeric"
+                  maxlength="10"
+                  pattern="[0-9]{10}"
+                  autocomplete="tel-national"
+                  placeholder="10-digit mobile number"
+                  required
+                />
+                <div id="empPhoneFeedback" class="invalid-feedback">
+                  Mobile phone number must be exactly 10 numeric digits.
+                </div>
+              </div>
+              <div class="col-md-3">
+                <label for="empDobInput" class="form-label fw-semibold">Date of Birth</label>
+                <input type="date" id="empDobInput" class="form-control" />
+              </div>
+              <div class="col-md-6">
+                <label for="empAddressInput" class="form-label fw-semibold">Address</label>
+                <input type="text" id="empAddressInput" class="form-control" />
+              </div>
+              <div class="col-md-3">
+                <label for="empEmergencyNameInput" class="form-label fw-semibold">Emergency Contact Name</label>
+                <input type="text" id="empEmergencyNameInput" class="form-control" />
+              </div>
+              <div class="col-md-3">
+                <label for="empEmergencyPhoneInput" class="form-label fw-semibold">Emergency Phone</label>
+                <input
+                  type="tel"
+                  id="empEmergencyPhoneInput"
+                  class="form-control"
+                  inputmode="numeric"
+                  maxlength="10"
+                  pattern="[0-9]{10}"
+                  autocomplete="tel-national"
+                  placeholder="10-digit mobile number"
+                />
+                <div id="empEmergencyPhoneFeedback" class="invalid-feedback">
+                  Emergency phone number must be exactly 10 numeric digits.
+                </div>
+              </div>
+            </div>
+
+            <h3 class="h6 fw-bold text-secondary text-uppercase small mb-2">
+              Employment &amp; Department Details
+            </h3>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="empDepartmentSelect" class="form-label fw-semibold">Department *</label>
+                <select id="empDepartmentSelect" class="form-select" required></select>
+              </div>
+              <div class="col-md-6">
+                <label for="empDesignationSelect" class="form-label fw-semibold">Designation *</label>
+                <select id="empDesignationSelect" class="form-select" required></select>
+              </div>
+              <div class="col-md-4">
+                <label for="empJoiningDateInput" class="form-label fw-semibold">Joining Date *</label>
+                <input type="date" id="empJoiningDateInput" class="form-control" required />
+              </div>
+              <div class="col-md-4">
+                <label for="empTypeSelect" class="form-label fw-semibold">Employment Type *</label>
+                <select id="empTypeSelect" class="form-select" required></select>
+              </div>
+              <div class="col-md-4">
+                <label for="empStatusSelect" class="form-label fw-semibold">Employment Status *</label>
+                <select id="empStatusSelect" class="form-select" required></select>
+              </div>
+              <div class="col-md-4">
+                <label for="empClientInput" class="form-label fw-semibold">Client / Assignment</label>
+                <input type="text" id="empClientInput" class="form-control" placeholder="e.g., Northstar Logistics" />
+              </div>
+              <div class="col-md-4">
+                <label for="empManagerInput" class="form-label fw-semibold">Reporting Manager</label>
+                <input type="text" id="empManagerInput" class="form-control" />
+              </div>
+              <div class="col-md-4">
+                <label for="empLocationInput" class="form-label fw-semibold">Work Location</label>
+                <input type="text" id="empLocationInput" class="form-control" placeholder="Bengaluru (Hybrid)" />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Employee</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- TEMPORARY CDN: Remove once local Bootstrap JS bundle is added to assets/js/ -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Isolated Member 3 Employee Management Entry Module -->
+  <script type="module" src="assets/js/employees/employees-app.js"></script>
+</body>
+</html>
