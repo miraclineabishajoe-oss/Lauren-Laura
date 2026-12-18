@@ -134,6 +134,99 @@ const PayrollService = (function () {
         };
     }
 
+    const sampleSalaryStructures = [
+        {
+            id: 1,
+            name: 'Executive Management Structure',
+            clientId: 1,
+            clientName: 'Acme Corporation',
+            effectiveDate: '2025-01-01',
+            status: 'Active',
+            components: [
+                { id: 1, name: 'Basic Salary', type: 'Earning', amount: 100000.00 },
+                { id: 2, name: 'House Rent Allowance', type: 'Earning', amount: 40000.00 },
+                { id: 3, name: 'Transport Allowance', type: 'Earning', amount: 8000.00 },
+                { id: 4, name: 'Medical Allowance', type: 'Earning', amount: 5000.00 },
+                { id: 5, name: 'Special Allowance', type: 'Earning', amount: 15000.00 },
+                { id: 6, name: 'Provident Fund', type: 'Deduction', amount: 12000.00 },
+                { id: 7, name: 'Professional Tax', type: 'Deduction', amount: 200.00 },
+                { id: 8, name: 'Income Tax (TDS)', type: 'Deduction', amount: 15000.00 }
+            ]
+        },
+        {
+            id: 2,
+            name: 'Senior Engineer Structure',
+            clientId: 2,
+            clientName: 'Globex Industries',
+            effectiveDate: '2025-04-01',
+            status: 'Active',
+            components: [
+                { id: 1, name: 'Basic Salary', type: 'Earning', amount: 75000.00 },
+                { id: 2, name: 'House Rent Allowance', type: 'Earning', amount: 30000.00 },
+                { id: 3, name: 'Transport Allowance', type: 'Earning', amount: 5000.00 },
+                { id: 4, name: 'Medical Allowance', type: 'Earning', amount: 3000.00 },
+                { id: 5, name: 'Skill Allowance', type: 'Earning', amount: 10000.00 },
+                { id: 6, name: 'Provident Fund', type: 'Deduction', amount: 9000.00 },
+                { id: 7, name: 'Professional Tax', type: 'Deduction', amount: 200.00 },
+                { id: 8, name: 'Income Tax (TDS)', type: 'Deduction', amount: 8000.00 }
+            ]
+        },
+        {
+            id: 3,
+            name: 'Sales Team Structure',
+            clientId: 3,
+            clientName: 'Initech Solutions',
+            effectiveDate: '2025-07-01',
+            status: 'Draft',
+            components: [
+                { id: 1, name: 'Basic Salary', type: 'Earning', amount: 40000.00 },
+                { id: 2, name: 'House Rent Allowance', type: 'Earning', amount: 16000.00 },
+                { id: 3, name: 'Transport Allowance', type: 'Earning', amount: 3000.00 },
+                { id: 4, name: 'Sales Incentive', type: 'Earning', amount: 20000.00 },
+                { id: 5, name: 'Provident Fund', type: 'Deduction', amount: 4800.00 },
+                { id: 6, name: 'Professional Tax', type: 'Deduction', amount: 200.00 },
+                { id: 7, name: 'Income Tax (TDS)', type: 'Deduction', amount: 3000.00 }
+            ]
+        },
+        {
+            id: 4,
+            name: 'Junior Developer Structure',
+            clientId: 4,
+            clientName: 'Wayne Enterprises',
+            effectiveDate: '2026-01-01',
+            status: 'Inactive',
+            components: [
+                { id: 1, name: 'Basic Salary', type: 'Earning', amount: 35000.00 },
+                { id: 2, name: 'House Rent Allowance', type: 'Earning', amount: 14000.00 },
+                { id: 3, name: 'Transport Allowance', type: 'Earning', amount: 2500.00 },
+                { id: 4, name: 'Medical Allowance', type: 'Earning', amount: 2000.00 },
+                { id: 5, name: 'Provident Fund', type: 'Deduction', amount: 4200.00 },
+                { id: 6, name: 'Professional Tax', type: 'Deduction', amount: 200.00 },
+                { id: 7, name: 'Income Tax (TDS)', type: 'Deduction', amount: 1500.00 }
+            ]
+        },
+        {
+            id: 5,
+            name: 'HR & Admin Structure',
+            clientId: 5,
+            clientName: 'Stark Industries',
+            effectiveDate: '2025-10-01',
+            status: 'Active',
+            components: [
+                { id: 1, name: 'Basic Salary', type: 'Earning', amount: 50000.00 },
+                { id: 2, name: 'House Rent Allowance', type: 'Earning', amount: 20000.00 },
+                { id: 3, name: 'Transport Allowance', type: 'Earning', amount: 4000.00 },
+                { id: 4, name: 'Medical Allowance', type: 'Earning', amount: 3000.00 },
+                { id: 5, name: 'Provident Fund', type: 'Deduction', amount: 6000.00 },
+                { id: 6, name: 'Professional Tax', type: 'Deduction', amount: 200.00 },
+                { id: 7, name: 'Income Tax (TDS)', type: 'Deduction', amount: 4000.00 }
+            ]
+        }
+    ];
+
+    let nextStructureId = 6;
+    let nextComponentId = 9;
+
     function simulateDelay(ms = 500) {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
@@ -206,6 +299,95 @@ const PayrollService = (function () {
             await simulateError(false);
             const payslip = generatePayslip(runId, employeeId);
             return { ...payslip };
+        },
+
+        async getSalaryStructures(filters = {}) {
+            await simulateDelay(500);
+            await simulateError(false);
+
+            let filtered = [...sampleSalaryStructures];
+
+            if (filters.clientId) {
+                filtered = filtered.filter(s => s.clientId === parseInt(filters.clientId, 10));
+            }
+
+            if (filters.status) {
+                filtered = filtered.filter(s => s.status === filters.status);
+            }
+
+            if (filters.search) {
+                const search = filters.search.toLowerCase();
+                filtered = filtered.filter(s => 
+                    s.name.toLowerCase().includes(search) ||
+                    s.clientName.toLowerCase().includes(search)
+                );
+            }
+
+            return {
+                data: filtered,
+                total: filtered.length
+            };
+        },
+
+        async getSalaryStructureById(id) {
+            await simulateDelay(300);
+            await simulateError(false);
+            const structure = sampleSalaryStructures.find(s => s.id === parseInt(id, 10));
+            if (!structure) {
+                throw new Error('Salary structure not found');
+            }
+            return { ...structure, components: [...structure.components] };
+        },
+
+        async createSalaryStructure(data) {
+            await simulateDelay(600);
+            await simulateError(false);
+
+            const newStructure = {
+                id: nextStructureId++,
+                name: data.name,
+                clientId: parseInt(data.clientId, 10),
+                clientName: sampleClients.find(c => c.id === parseInt(data.clientId, 10))?.name || 'Unknown Client',
+                effectiveDate: data.effectiveDate,
+                status: data.status,
+                components: data.components.map((comp, index) => ({
+                    id: nextComponentId++,
+                    name: comp.name,
+                    type: comp.type,
+                    amount: parseFloat(comp.amount)
+                }))
+            };
+
+            sampleSalaryStructures.push(newStructure);
+            return { ...newStructure, components: [...newStructure.components] };
+        },
+
+        async updateSalaryStructure(id, data) {
+            await simulateDelay(600);
+            await simulateError(false);
+
+            const index = sampleSalaryStructures.findIndex(s => s.id === parseInt(id, 10));
+            if (index === -1) {
+                throw new Error('Salary structure not found');
+            }
+
+            const updatedStructure = {
+                id: parseInt(id, 10),
+                name: data.name,
+                clientId: parseInt(data.clientId, 10),
+                clientName: sampleClients.find(c => c.id === parseInt(data.clientId, 10))?.name || 'Unknown Client',
+                effectiveDate: data.effectiveDate,
+                status: data.status,
+                components: data.components.map((comp, index) => ({
+                    id: comp.id || nextComponentId++,
+                    name: comp.name,
+                    type: comp.type,
+                    amount: parseFloat(comp.amount)
+                }))
+            };
+
+            sampleSalaryStructures[index] = updatedStructure;
+            return { ...updatedStructure, components: [...updatedStructure.components] };
         },
 
         getStatusColor(status) {
