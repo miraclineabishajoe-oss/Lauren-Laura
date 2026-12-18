@@ -65,6 +65,75 @@ const PayrollService = (function () {
 
     const allPayrollRuns = generatePayrollRuns();
 
+    const sampleEmployeesByRun = {
+        1: [
+            { id: 101, name: 'Sarah Mitchell', employeeId: 'EMP-001' },
+            { id: 102, name: 'James Carter', employeeId: 'EMP-002' },
+            { id: 103, name: 'Emily Rodriguez', employeeId: 'EMP-003' },
+            { id: 104, name: 'Michael Chen', employeeId: 'EMP-004' },
+            { id: 105, name: 'Lisa Thompson', employeeId: 'EMP-005' }
+        ],
+        2: [
+            { id: 201, name: 'David Park', employeeId: 'EMP-010' },
+            { id: 202, name: 'Amanda Foster', employeeId: 'EMP-011' },
+            { id: 203, name: 'Robert Kim', employeeId: 'EMP-012' }
+        ],
+        3: [
+            { id: 301, name: 'Jennifer Wu', employeeId: 'EMP-020' },
+            { id: 302, name: 'Christopher Lee', employeeId: 'EMP-021' },
+            { id: 303, name: 'Nicole Brown', employeeId: 'EMP-022' },
+            { id: 304, name: 'Daniel Garcia', employeeId: 'EMP-023' }
+        ]
+    };
+
+    function getDefaultEmployees() {
+        return [
+            { id: 999, name: 'Sample Employee', employeeId: 'EMP-999' }
+        ];
+    }
+
+    function generatePayslip(runId, employeeId) {
+        const run = allPayrollRuns.find(r => r.id === parseInt(runId, 10));
+        const period = run ? run.payrollPeriod : '2025-01';
+        const clientName = run ? run.clientName : 'Sample Client';
+        
+        const earnings = [
+            { label: 'Basic Salary', amount: 45000.00 },
+            { label: 'House Rent Allowance', amount: 18000.00 },
+            { label: 'Transport Allowance', amount: 3000.00 },
+            { label: 'Medical Allowance', amount: 2500.00 },
+            { label: 'Special Allowance', amount: 5000.00 }
+        ];
+        
+        const deductions = [
+            { label: 'Provident Fund', amount: 5400.00 },
+            { label: 'Professional Tax', amount: 200.00 },
+            { label: 'Income Tax (TDS)', amount: 4500.00 },
+            { label: 'Health Insurance', amount: 1200.00 }
+        ];
+
+        const grossTotal = earnings.reduce((sum, e) => sum + e.amount, 0);
+        const deductionTotal = deductions.reduce((sum, d) => sum + d.amount, 0);
+        const netPay = grossTotal - deductionTotal;
+
+        const statuses = ['Processed', 'Pending', 'Approved', 'Paid'];
+        const status = statuses[Math.floor(Math.random() * statuses.length)];
+
+        return {
+            employeeId: employeeId,
+            employeeName: 'Sample Employee',
+            clientName: clientName,
+            payPeriod: period,
+            earnings: earnings,
+            deductions: deductions,
+            grossTotal: grossTotal,
+            deductionTotal: deductionTotal,
+            netPay: netPay,
+            status: status,
+            generatedAt: new Date().toISOString()
+        };
+    }
+
     function simulateDelay(ms = 500) {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
@@ -123,6 +192,20 @@ const PayrollService = (function () {
                 throw new Error('Payroll run not found');
             }
             return { ...run };
+        },
+
+        async getEmployeesByPayrollRun(runId) {
+            await simulateDelay(400);
+            await simulateError(false);
+            const employees = sampleEmployeesByRun[parseInt(runId, 10)] || getDefaultEmployees();
+            return [...employees];
+        },
+
+        async getPayslip(runId, employeeId) {
+            await simulateDelay(500);
+            await simulateError(false);
+            const payslip = generatePayslip(runId, employeeId);
+            return { ...payslip };
         },
 
         getStatusColor(status) {
