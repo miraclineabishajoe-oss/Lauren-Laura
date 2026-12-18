@@ -30,9 +30,7 @@ const PayrollRunsPage = (function () {
         errorState: null,
         emptyState: null,
         pagination: null,
-        recordCount: null,
-        viewModal: null,
-        viewModalBody: null
+        recordCount: null
     };
 
     function initElements() {
@@ -50,8 +48,6 @@ const PayrollRunsPage = (function () {
         elements.emptyState = document.getElementById('empty-state');
         elements.pagination = document.getElementById('pagination');
         elements.recordCount = document.getElementById('record-count');
-        elements.viewModal = new bootstrap.Modal(document.getElementById('view-run-modal'));
-        elements.viewModalBody = document.getElementById('view-run-modal-body');
     }
 
     function showState(state, errorMessage = '') {
@@ -256,65 +252,7 @@ const PayrollRunsPage = (function () {
     }
 
     async function openViewModal(runId) {
-        try {
-            const run = await PayrollService.getPayrollRunById(runId);
-            renderModalContent(run);
-            elements.viewModal.show();
-        } catch (error) {
-            console.error('Failed to load payroll run details:', error);
-            elements.viewModalBody.innerHTML = `
-                <div class="text-center py-4">
-                    <i class="bi bi-exclamation-triangle text-danger" style="font-size: 2rem;"></i>
-                    <p class="mt-2">Failed to load payroll run details.</p>
-                </div>
-            `;
-            elements.viewModal.show();
-        }
-    }
-
-    function renderModalContent(run) {
-        const formattedPeriod = formatPeriod(run.payrollPeriod);
-        const createdDate = new Date(run.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-        const processedDate = run.processedAt ? new Date(run.processedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '—';
-
-        elements.viewModalBody.innerHTML = `
-            <div class="row g-3">
-                <div class="col-12 col-md-6">
-                    <label class="form-label fw-medium text-muted mb-1">Payroll Period</label>
-                    <p class="mb-0"><strong>${formattedPeriod}</strong></p>
-                </div>
-                <div class="col-12 col-md-6">
-                    <label class="form-label fw-medium text-muted mb-1">Client</label>
-                    <p class="mb-0">${escapeHtml(run.clientName)}</p>
-                </div>
-                <div class="col-12 col-md-6">
-                    <label class="form-label fw-medium text-muted mb-1">Employee Count</label>
-                    <p class="mb-0">${run.employeeCount.toLocaleString()}</p>
-                </div>
-                <div class="col-12 col-md-6">
-                    <label class="form-label fw-medium text-muted mb-1">Status</label>
-                    <p class="mb-0">
-                        <span class="badge bg-${run.statusColor}">${escapeHtml(run.status)}</span>
-                    </p>
-                </div>
-                <div class="col-12 col-md-6">
-                    <label class="form-label fw-medium text-muted mb-1">Created On</label>
-                    <p class="mb-0">${createdDate}</p>
-                </div>
-                <div class="col-12 col-md-6">
-                    <label class="form-label fw-medium text-muted mb-1">Processed On</label>
-                    <p class="mb-0 ${run.processedAt ? '' : 'text-muted'}">${processedDate}</p>
-                </div>
-                <div class="col-12 col-md-6">
-                    <label class="form-label fw-medium text-muted mb-1">Total Gross</label>
-                    <p class="mb-0 fw-bold">$${run.totalGross.toLocaleString()}</p>
-                </div>
-                <div class="col-12 col-md-6">
-                    <label class="form-label fw-medium text-muted mb-1">Total Net</label>
-                    <p class="mb-0 fw-bold">$${run.totalNet.toLocaleString()}</p>
-                </div>
-            </div>
-        `;
+        window.location.href = `payslip.html?runId=${runId}`;
     }
 
     function formatPeriod(period) {
