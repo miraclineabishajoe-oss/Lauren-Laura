@@ -1,0 +1,167 @@
+/*
+ * Isolated Attendance Management Module Stylesheet
+ * Scoped strictly under .attendance-module so it never collides with global styles.
+ */
+
+.attendance-module {
+  --att-bg: var(--bg-page, #f8fafc);
+  --att-surface: var(--bg-surface, #ffffff);
+  --att-surface-muted: var(--bg-muted, #f1f5f9);
+  --att-border: var(--border-color, #e2e8f0);
+  --att-text: var(--text-primary, #0f172a);
+  --att-text-muted: var(--text-secondary, #64748b);
+  --att-primary: var(--color-primary, #1d4ed8);
+  --att-radius: var(--border-radius-md, 0.75rem);
+
+  color: var(--att-text);
+  background-color: var(--att-bg);
+  min-height: 100vh;
+}
+
+.attendance-module .att-header-card,
+.attendance-module .att-kpi-card,
+.attendance-module .att-panel-card {
+  background-color: var(--att-surface);
+  border: 1px solid var(--att-border);
+  border-radius: var(--att-radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.attendance-module .att-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--att-primary);
+}
+
+.attendance-module .att-kpi-value {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--att-text);
+}
+
+.attendance-module .att-kpi-label {
+  font-size: 0.8125rem;
+  color: var(--att-text-muted);
+}
+
+.attendance-module .att-tabs .nav-link {
+  color: var(--att-text-muted);
+  font-weight: 600;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.75rem 1.125rem;
+}
+
+.attendance-module .att-tabs .nav-link:hover {
+  color: var(--att-text);
+}
+
+.attendance-module .att-tabs .nav-link.active {
+  color: var(--att-primary);
+  background-color: transparent;
+  border-bottom-color: var(--att-primary);
+}
+
+.attendance-module .att-table th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--att-text-muted);
+  background-color: var(--att-surface-muted);
+  border-bottom: 1px solid var(--att-border);
+  white-space: nowrap;
+}
+
+.attendance-module .att-table td {
+  vertical-align: middle;
+  border-color: var(--att-border);
+}
+
+.attendance-module .att-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25em 0.6em;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.attendance-module .att-badge--present,
+.attendance-module .att-badge--valid {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.attendance-module .att-badge--absent,
+.attendance-module .att-badge--invalid {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.attendance-module .att-badge--late,
+.attendance-module .att-badge--duplicate {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.attendance-module .att-badge--half-day {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+.attendance-module .att-badge--on-leave {
+  background-color: #ede9fe;
+  color: #6d28d9;
+}
+
+.attendance-module .att-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.attendance-module .att-calendar-weekday {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--att-text-muted);
+  text-align: center;
+  padding: 0.35rem 0;
+}
+
+.attendance-module .att-calendar-day {
+  min-height: 105px;
+  background-color: var(--att-surface);
+  border: 1px solid var(--att-border);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.attendance-module .att-calendar-day--empty {
+  background-color: var(--att-surface-muted);
+  opacity: 0.55;
+}
+
+.attendance-module .att-calendar-day--today {
+  border-color: var(--att-primary);
+  box-shadow: inset 0 0 0 1px var(--att-primary);
+}
+
+.attendance-module .att-day-num {
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.attendance-module .att-empty-state {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--att-text-muted);
+}

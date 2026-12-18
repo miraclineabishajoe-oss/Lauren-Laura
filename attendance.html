@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance Management Prototype | Lauren &amp; Laura HR Solutions</title>
+
+  <!-- Shared repository CSS placeholders (untouched, ready for future integration) -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+
+  <!-- TEMPORARY CDN: Remove once assets/css/bootstrap.min.css and local JS bundle are populated -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+
+  <!-- Isolated Member 3 Attendance stylesheet -->
+  <link rel="stylesheet" href="assets/css/attendance.css" />
+</head>
+<body>
+  <main id="attendance-module-root" class="attendance-module container-fluid py-4 px-lg-4">
+    <!-- Module Header -->
+    <section class="att-header-card p-4 mb-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <div class="att-eyebrow mb-1">Lauren &amp; Laura HR Solutions · Member 3 Prototype</div>
+          <h1 class="h3 fw-bold mb-1">Attendance Management</h1>
+          <p class="text-secondary mb-0 small">
+            Daily attendance tracking, monthly calendar overview, and validated CSV import preview
+            (<span id="attRefDateLabel">2026-12-18</span>).
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" id="btnGoToImportTab" class="btn btn-primary">
+            Import Attendance CSV
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notification Banner -->
+    <div id="attendanceAlertHost" class="mb-3" aria-live="polite"></div>
+
+    <!-- KPI Summary Row (5 metrics) -->
+    <section class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-3 mb-4" aria-label="Attendance summary metrics">
+      <div class="col">
+        <div class="att-kpi-card p-3 h-100">
+          <div class="att-kpi-label mb-1">Total Employees</div>
+          <div id="kpiTotalEmployees" class="att-kpi-value">0</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="att-kpi-card p-3 h-100">
+          <div class="att-kpi-label mb-1">Present Today</div>
+          <div id="kpiPresentToday" class="att-kpi-value text-success">0</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="att-kpi-card p-3 h-100">
+          <div class="att-kpi-label mb-1">Absent Today</div>
+          <div id="kpiAbsentToday" class="att-kpi-value text-danger">0</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="att-kpi-card p-3 h-100">
+          <div class="att-kpi-label mb-1">Late Arrivals</div>
+          <div id="kpiLateArrivals" class="att-kpi-value text-warning">0</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="att-kpi-card p-3 h-100">
+          <div class="att-kpi-label mb-1">On Leave</div>
+          <div id="kpiOnLeave" class="att-kpi-value">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Tabbed Workspace -->
+    <section class="att-panel-card">
+      <div class="px-3 pt-2 border-bottom">
+        <ul class="nav nav-tabs att-tabs" id="attendanceTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="tab-records"
+              data-bs-toggle="tab"
+              data-bs-target="#panel-records"
+              type="button"
+              role="tab"
+              aria-controls="panel-records"
+              aria-selected="true"
+            >
+              Attendance Records
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="tab-calendar"
+              data-bs-toggle="tab"
+              data-bs-target="#panel-calendar"
+              type="button"
+              role="tab"
+              aria-controls="panel-calendar"
+              aria-selected="false"
+            >
+              Attendance Calendar
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="tab-import"
+              data-bs-toggle="tab"
+              data-bs-target="#panel-import"
+              type="button"
+              role="tab"
+              aria-controls="panel-import"
+              aria-selected="false"
+            >
+              CSV Import Preview
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-content p-3 p-md-4" id="attendanceTabContent">
+        <!-- 1. Attendance Records Panel -->
+        <div
+          class="tab-pane fade show active"
+          id="panel-records"
+          role="tabpanel"
+          aria-labelledby="tab-records"
+        >
+          <div class="row g-2 align-items-end mb-3">
+            <div class="col-12 col-md-3">
+              <label for="attSearchInput" class="form-label small fw-semibold mb-1">
+                Employee Search
+              </label>
+              <input
+                type="search"
+                id="attSearchInput"
+                class="form-control"
+                placeholder="Name or employee ID..."
+              />
+            </div>
+            <div class="col-6 col-md-2">
+              <label for="attDeptFilter" class="form-label small fw-semibold mb-1">
+                Department
+              </label>
+              <select id="attDeptFilter" class="form-select">
+                <option value="ALL">All Departments</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-2">
+              <label for="attDateFilter" class="form-label small fw-semibold mb-1">
+                Date
+              </label>
+              <input type="date" id="attDateFilter" class="form-control" />
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="attStatusFilter" class="form-label small fw-semibold mb-1">
+                Status
+              </label>
+              <select id="attStatusFilter" class="form-select">
+                <option value="ALL">All Statuses</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-2 d-grid">
+              <button type="button" id="btnResetAttFilters" class="btn btn-outline-secondary">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span id="attRecordCount" class="small text-secondary">Showing 0 records</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover att-table mb-0">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Department</th>
+                  <th>Date</th>
+                  <th>Check-In</th>
+                  <th>Check-Out</th>
+                  <th>Working Hours</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="attRecordsTableBody"></tbody>
+            </table>
+          </div>
+          <div id="attRecordsEmptyState" class="att-empty-state d-none">
+            <p class="fw-semibold mb-1">No matching attendance records found</p>
+            <p class="small mb-0">Try adjusting your employee, department, date, or status filters.</p>
+          </div>
+        </div>
+
+        <!-- 2. Attendance Calendar Panel -->
+        <div
+          class="tab-pane fade"
+          id="panel-calendar"
+          role="tabpanel"
+          aria-labelledby="tab-calendar"
+        >
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" id="btnPrevMonth" class="btn btn-outline-secondary btn-sm">
+                &larr; Previous
+              </button>
+              <h2 id="calendarMonthTitle" class="h5 fw-bold mb-0 mx-2">December 2026</h2>
+              <button type="button" id="btnNextMonth" class="btn btn-outline-secondary btn-sm">
+                Next &rarr;
+              </button>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <label for="calendarEmployeeFilter" class="form-label small fw-semibold mb-0 text-nowrap">
+                Filter Employee:
+              </label>
+              <select id="calendarEmployeeFilter" class="form-select form-select-sm" style="min-width: 220px;">
+                <option value="ALL">All Employees (Daily Summary)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mb-3 small">
+            <span class="att-badge att-badge--present">Present</span>
+            <span class="att-badge att-badge--late">Late</span>
+            <span class="att-badge att-badge--half-day">Half Day</span>
+            <span class="att-badge att-badge--on-leave">On Leave</span>
+            <span class="att-badge att-badge--absent">Absent</span>
+          </div>
+
+          <div id="calendarGridContainer"></div>
+        </div>
+
+        <!-- 3. CSV Import Preview Panel -->
+        <div
+          class="tab-pane fade"
+          id="panel-import"
+          role="tabpanel"
+          aria-labelledby="tab-import"
+        >
+          <div class="row g-3 align-items-end mb-3">
+            <div class="col-12 col-md-6">
+              <label for="attCsvFileInput" class="form-label small fw-semibold mb-1">
+                Select Attendance CSV File
+              </label>
+              <input type="file" id="attCsvFileInput" class="form-control" accept=".csv,text/csv" />
+              <div class="form-text">
+                Required columns: <code>employee_code, attendance_date, check_in, check_out, status</code>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 d-flex flex-wrap justify-content-md-end gap-2">
+              <button type="button" id="btnDownloadSampleCsv" class="btn btn-outline-secondary">
+                Download Sample CSV
+              </button>
+              <button type="button" id="btnClearImportPreview" class="btn btn-outline-secondary d-none">
+                Clear Preview
+              </button>
+              <button type="button" id="btnCommitValidImport" class="btn btn-primary" disabled>
+                Apply Valid Rows Only
+              </button>
+            </div>
+          </div>
+
+          <div id="importValidationBanner" class="mb-3"></div>
+          <div id="importSummaryRow" class="d-none flex-wrap gap-2 mb-3"></div>
+
+          <div id="importPreviewTableWrap" class="table-responsive d-none">
+            <table class="table table-sm att-table mb-0">
+              <thead>
+                <tr>
+                  <th>Row #</th>
+                  <th>Employee</th>
+                  <th>Date</th>
+                  <th>Check-In / Out</th>
+                  <th>Status</th>
+                  <th>Validation</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="importPreviewTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="importEmptyPrompt" class="att-empty-state">
+            <p class="fw-semibold mb-1">Select a CSV file to preview and validate attendance rows</p>
+            <p class="small mb-0">
+              Invalid rows and duplicates are flagged clearly and are never imported silently.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TEMPORARY CDN: Remove once local Bootstrap JS bundle is added to assets/js/ -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Isolated Member 3 Attendance Entry Module -->
+  <script type="module" src="assets/js/attendance/attendance-app.js"></script>
+</body>
+</html>

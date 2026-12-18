@@ -1,0 +1,36 @@
+{
+  "referenceDate": "2026-12-18",
+  "statuses": [
+    "Present",
+    "Absent",
+    "Late",
+    "Half Day",
+    "On Leave"
+  ],
+  "records": [
+    { "id": "att-001", "employeeCode": "EMP-2026-001", "attendanceDate": "2026-12-18", "checkIn": "09:05", "checkOut": "18:10", "status": "Present", "notes": "On schedule" },
+    { "id": "att-002", "employeeCode": "EMP-2026-002", "attendanceDate": "2026-12-18", "checkIn": "08:55", "checkOut": "18:00", "status": "Present", "notes": "On schedule" },
+    { "id": "att-003", "employeeCode": "EMP-2026-003", "attendanceDate": "2026-12-18", "checkIn": "09:42", "checkOut": "18:30", "status": "Late", "notes": "Traffic delay" },
+    { "id": "att-004", "employeeCode": "EMP-2026-004", "attendanceDate": "2026-12-18", "checkIn": "", "checkOut": "", "status": "On Leave", "notes": "Approved casual leave" },
+    { "id": "att-005", "employeeCode": "EMP-2026-005", "attendanceDate": "2026-12-18", "checkIn": "09:00", "checkOut": "13:15", "status": "Half Day", "notes": "First half session" },
+    { "id": "att-006", "employeeCode": "EMP-2026-006", "attendanceDate": "2026-12-18", "checkIn": "", "checkOut": "", "status": "Absent", "notes": "Unplanned absence" },
+    { "id": "att-007", "employeeCode": "EMP-2026-007", "attendanceDate": "2026-12-18", "checkIn": "09:12", "checkOut": "18:05", "status": "Present", "notes": "On schedule" },
+    { "id": "att-008", "employeeCode": "EMP-2026-008", "attendanceDate": "2026-12-18", "checkIn": "09:38", "checkOut": "18:15", "status": "Late", "notes": "Arrived 38 mins after shift start" },
+
+    { "id": "att-009", "employeeCode": "EMP-2026-001", "attendanceDate": "2026-12-17", "checkIn": "09:00", "checkOut": "18:00", "status": "Present", "notes": "" },
+    { "id": "att-010", "employeeCode": "EMP-2026-002", "attendanceDate": "2026-12-17", "checkIn": "08:50", "checkOut": "17:55", "status": "Present", "notes": "" },
+    { "id": "att-011", "employeeCode": "EMP-2026-003", "attendanceDate": "2026-12-17", "checkIn": "09:04", "checkOut": "18:10", "status": "Present", "notes": "" },
+    { "id": "att-012", "employeeCode": "EMP-2026-004", "attendanceDate": "2026-12-17", "checkIn": "09:35", "checkOut": "18:20", "status": "Late", "notes": "" },
+    { "id": "att-013", "employeeCode": "EMP-2026-005", "attendanceDate": "2026-12-17", "checkIn": "09:02", "checkOut": "18:05", "status": "Present", "notes": "" },
+    { "id": "att-014", "employeeCode": "EMP-2026-006", "attendanceDate": "2026-12-17", "checkIn": "", "checkOut": "", "status": "On Leave", "notes": "Medical appointment" },
+    { "id": "att-015", "employeeCode": "EMP-2026-007", "attendanceDate": "2026-12-17", "checkIn": "09:00", "checkOut": "13:30", "status": "Half Day", "notes": "" },
+    { "id": "att-016", "employeeCode": "EMP-2026-008", "attendanceDate": "2026-12-17", "checkIn": "", "checkOut": "", "status": "Absent", "notes": "" },
+
+    { "id": "att-017", "employeeCode": "EMP-2026-001", "attendanceDate": "2026-12-16", "checkIn": "09:08", "checkOut": "18:15", "status": "Present", "notes": "" },
+    { "id": "att-018", "employeeCode": "EMP-2026-002", "attendanceDate": "2026-12-16", "checkIn": "09:00", "checkOut": "18:05", "status": "Present", "notes": "" },
+    { "id": "att-019", "employeeCode": "EMP-2026-003", "attendanceDate": "2026-12-16", "checkIn": "09:01", "checkOut": "18:00", "status": "Present", "notes": "" },
+    { "id": "att-020", "employeeCode": "EMP-2026-004", "attendanceDate": "2026-12-16", "checkIn": "08:58", "checkOut": "17:50", "status": "Present", "notes": "" },
+    { "id": "att-021", "employeeCode": "EMP-2026-005", "attendanceDate": "2026-12-16", "checkIn": "09:40", "checkOut": "18:30", "status": "Late", "notes": "" },
+    { "id": "att-022", "employeeCode": "EMP-2026-007", "attendanceDate": "2026-12-16", "checkIn": "09:03", "checkOut": "18:02", "status": "Present", "notes": "" }
+  ]
+}
