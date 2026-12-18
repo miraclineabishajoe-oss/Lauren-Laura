@@ -12,6 +12,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
 </head>
 <body>
+    <div id="sidebar-area"></div>
+    <div id="topbar-area"></div>
+    <div class="main-area">
     <div class="page-wrapper">
         <header class="page-header">
             <div class="container-fluid">
@@ -127,8 +130,9 @@
             </div>
         </main>
     </div>
+    </div>
 
-    <!-- Invoice Detail Modal -->
+    <!-- Modal -->
     <div class="modal fade" id="view-invoice-modal" tabindex="-1" aria-labelledby="view-invoice-modal-label" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
@@ -149,5 +153,6 @@
     <script src="../../assets/js/utils.js"></script>
     <script src="../../services/billing-service.js"></script>
     <script src="invoices.js"></script>
+    <script src="assets/js/component-loader.js"></script>
 </body>
 </html>
