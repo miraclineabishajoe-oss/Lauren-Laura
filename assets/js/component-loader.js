@@ -1,10 +1,11 @@
-// Loads one component file into an empty box on the page
+const APP_ROOT = new URL("../../", document.currentScript.src).href;
+
 async function loadComponent(boxId, filePath) {
   const box = document.getElementById(boxId);
   if (!box) return;
 
   try {
-    const response = await fetch(filePath);
+    const response = await fetch(APP_ROOT + filePath);
     if (!response.ok) {
       throw new Error("Could not find " + filePath);
     }
@@ -15,25 +16,33 @@ async function loadComponent(boxId, filePath) {
   }
 }
 
+function fixSidebarLinks() {
+  document.querySelectorAll(".sidebar a[data-href]").forEach(function (link) {
+    link.href = new URL(link.dataset.href, APP_ROOT).href;
+  });
+}
+
+function highlightCurrentLink() {
+  document.querySelectorAll(".sidebar a[data-href]").forEach(function (link) {
+    if (link.pathname === window.location.pathname) {
+      link.classList.add("active");
+    }
+  });
+}
+
 async function startApp() {
   await loadComponent("sidebar-area", "components/sidebar.html");
   await loadComponent("topbar-area", "components/topbar.html");
 
-  // Menu button for small screens
+  fixSidebarLinks();
+  highlightCurrentLink();
+
   const menuButton = document.getElementById("menu-button");
   if (menuButton) {
     menuButton.addEventListener("click", function () {
       document.body.classList.toggle("sidebar-open");
     });
   }
-
-  // Highlight the menu link of the page you are on
-  const currentPage = location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".sidebar a").forEach(function (link) {
-    if (link.getAttribute("href") === currentPage) {
-      link.classList.add("active");
-    }
-  });
 }
 
 startApp();
