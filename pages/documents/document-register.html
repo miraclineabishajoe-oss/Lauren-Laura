@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Register - HRMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="../../assets/css/variables.css" rel="stylesheet">
+    <link href="../../assets/css/components.css" rel="stylesheet">
+    <link href="../../assets/css/app.css" rel="stylesheet">
+    <link href="../../assets/css/responsive.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <div id="sidebar-area"></div>
+    <div id="topbar-area"></div>
+    <div class="main-area">
+    <div class="page-wrapper">
+        <header class="page-header">
+<div class="container-fluid">
+    <div class="row align-items-center">
+        <div class="col-12 col-md-6">
+            <div id="page-header-area" data-title="Document Register" data-subtitle="Document management register" data-breadcrumb="Home,Documents,Document Register" data-action-text="Add Document"></div>
+                        </div>
+                        <div class="col-12 col-md-6 text-md-end mt-3 mt-md-0">
+                            <button type="button" class="btn btn-primary" id="btn-add-document">
+                                <i class="bi bi-plus-lg me-1"></i> Add Document
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="container-fluid">
+                <section class="filter-section card mb-4">
+                    <div class="card-body">
+                        <form id="filter-form" class="row g-3 align-items-end">
+                            <div class="col-12 col-md-3">
+                                <label for="filter-client" class="form-label fw-medium">Client</label>
+                                <select class="form-select" id="filter-client" aria-label="Filter by client">
+                                    <option value="">All Clients</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <label for="filter-category" class="form-label fw-medium">Category</label>
+                                <select class="form-select" id="filter-category" aria-label="Filter by category">
+                                    <option value="">All Categories</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <label for="filter-approval-status" class="form-label fw-medium">Approval Status</label>
+                                <select class="form-select" id="filter-approval-status" aria-label="Filter by approval status">
+                                    <option value="">All Statuses</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-3 d-flex gap-2">
+                                <button type="submit" class="btn btn-primary flex-fill" id="btn-apply-filters">
+                                    <i class="bi bi-funnel me-1"></i> Apply
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary flex-fill" id="btn-clear-filters">
+                                    <i class="bi bi-x-circle me-1"></i> Clear
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="table-section card">
+                    <div class="card-body p-0">
+                        <div id="loading-state" class="text-center py-5 d-none">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2 text-muted">Loading documents...</p>
+                        </div>
+
+                        <div id="error-state" class="text-center py-5 d-none">
+                            <i class="bi bi-exclamation-triangle text-danger" style="font-size: 3rem;"></i>
+                            <h4 class="mt-3">Unable to Load Data</h4>
+                            <p class="text-muted" id="error-message">An error occurred while fetching documents.</p>
+                            <button type="button" class="btn btn-primary mt-2" id="btn-retry">
+                                <i class="bi bi-arrow-clockwise me-1"></i> Retry
+                            </button>
+                        </div>
+
+                        <div id="empty-state" class="text-center py-5 d-none">
+                            <i class="bi bi-folder text-muted" style="font-size: 3rem;"></i>
+                            <h4 class="mt-3">No Documents Found</h4>
+                            <p class="text-muted">No documents are available at this time.</p>
+                        </div>
+
+                        <div id="empty-filtered-state" class="text-center py-5 d-none">
+                            <i class="bi bi-funnel text-muted" style="font-size: 3rem;"></i>
+                            <h4 class="mt-3">No Matching Documents</h4>
+                            <p class="text-muted">No documents match the selected filters.</p>
+                            <button type="button" class="btn btn-outline-secondary mt-2" id="btn-clear-filters-empty">
+                                <i class="bi bi-x-circle me-1"></i> Clear Filters
+                            </button>
+                        </div>
+
+                        <div id="table-container" class="d-none">
+                            <div class="table-responsive">
+                                <table class="table table-hover table-striped mb-0" id="documents-table" role="grid">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th scope="col">Document Name</th>
+                                            <th scope="col">Category</th>
+                                            <th scope="col">Client</th>
+                                            <th scope="col">Linked Record</th>
+                                            <th scope="col">Issue Date</th>
+                                            <th scope="col">Expiry Date</th>
+                                            <th scope="col">Version</th>
+                                            <th scope="col">Approval Status</th>
+                                            <th scope="col" class="text-end">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="documents-body">
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="card-footer bg-white border-top d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 p-3" id="pagination-container">
+                                <div class="text-muted small" id="record-count">Showing 0 of 0 records</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    </div>
+
+    <template id="component-row-template">
+        <div class="component-row row g-2 align-items-end mb-3 p-3 border rounded bg-light" data-component-index="">
+            <div class="col-12 col-md-5">
+                <label class="form-label fw-medium small mb-1">Component Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control form-control-sm component-name" name="componentName" required aria-required="true" placeholder="e.g., Basic Salary">
+                <div class="invalid-feedback">Please enter a component name.</div>
+            </div>
+            <div class="col-12 col-md-4">
+                <label class="form-label fw-medium small mb-1">Type <span class="text-danger">*</span></label>
+                <select class="form-control form-control-sm component-type" name="componentType" required aria-required="true">
+                    <option value="">Select type...</option>
+                    <option value="Earning">Earning</option>
+                    <option value="Deduction">Deduction</option>
+                </select>
+                <div class="invalid-feedback">Please select a type.</div>
+            </div>
+            <div class="col-12 col-md-2">
+                <label class="form-label fw-medium small mb-1">Sample Amount <span class="text-danger">*</span></label>
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text">$</span>
+                    <input type="number" class="form-control component-amount" name="componentAmount" required aria-required="true" min="0" step="0.01" placeholder="0.00">
+                    <div class="invalid-feedback">Please enter an amount.</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-1">
+                <button type="button" class="btn btn-outline-danger btn-sm w-100 btn-remove-component" aria-label="Remove component">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <div class="modal fade" id="view-document-modal" tabindex="-1" aria-labelledby="view-document-modal-label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="view-document-modal-label">Document Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="view-document-modal-body">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../services/document-service.js"></script>
+    <script src="document-register.js"></script>
+    <script src="../../assets/js/component-loader.js"></script>
+</body>
+</html><script src=" ../../assets/js/component-loader.js\></script>
+<script src=" ../../assets/js/component-loader.js\></script>

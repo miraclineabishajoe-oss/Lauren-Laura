@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Payslip - HRMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="../../assets/css/variables.css" rel="stylesheet">
+    <link href="../../assets/css/components.css" rel="stylesheet">
+    <link href="../../assets/css/app.css" rel="stylesheet">
+    <link href="../../assets/css/responsive.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <div id="sidebar-area"></div>
+    <div id="topbar-area"></div>
+    <div class="main-area">
+    <div class="page-wrapper">
+        <header class="page-header">
+<div class="container-fluid">
+    <div class="row align-items-center">
+        <div class="col-12 col-md-6">
+            <div id="page-header-area" data-title="Employee Payslip" data-subtitle="Employee payslip details" data-breadcrumb="Home,Payroll,Payslip" data-action-text="Back to Payroll Runs"></div>
+                        </div>
+                        <div class="col-12 col-md-6 text-md-end mt-3 mt-md-0">
+                            <a href="payroll-runs.html" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-1"></i> Back to Payroll Runs
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12 col-lg-4 mb-4">
+                        <section class="employee-selection card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Select Employee</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="employee-loading" class="text-center py-4 d-none">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading employees...</span>
+                                    </div>
+                                    <p class="mt-2 text-muted">Loading employees...</p>
+                                </div>
+
+                                <div id="employee-error" class="text-center py-4 d-none">
+                                    <i class="bi bi-exclamation-triangle text-danger" style="font-size: 2rem;"></i>
+                                    <h6 class="mt-3">Unable to Load Employees</h6>
+                                    <p class="text-muted" id="employee-error-message">An error occurred while fetching employees.</p>
+                                    <button type="button" class="btn btn-primary btn-sm mt-2" id="btn-retry-employees">
+                                        <i class="bi bi-arrow-clockwise me-1"></i> Retry
+                                    </button>
+                                </div>
+
+                                <div id="employee-empty" class="text-center py-4 d-none">
+                                    <i class="bi bi-people text-muted" style="font-size: 2rem;"></i>
+                                    <h6 class="mt-3">No Employees Found</h6>
+                                    <p class="text-muted">No employees are associated with this payroll run.</p>
+                                </div>
+
+                                <div id="employee-form" class="d-none">
+                                    <div class="mb-3">
+                                        <label for="employee-select" class="form-label fw-medium">Employee</label>
+                                        <select class="form-select" id="employee-select" aria-label="Select employee">
+                                            <option value="">Choose an employee...</option>
+                                        </select>
+                                    </div>
+                                    <div class="d-grid">
+                                        <button type="button" class="btn btn-primary" id="btn-view-payslip" disabled>
+                                            <i class="bi bi-eye me-1"></i> View Payslip
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="mt-3 p-3 bg-light rounded">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-info-circle text-primary me-2" style="font-size: 1.25rem;"></i>
+                                        <small class="text-muted">Select an employee to view their payslip for this payroll run.</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="payroll-run-info card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Payroll Run Details</h5>
+                            </div>
+                            <div class="card-body" id="payroll-run-info">
+                                <div class="text-center py-3">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="col-12 col-lg-8">
+                        <section class="payslip-display card">
+                            <div class="card-header d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+                                <h5 class="mb-0">Payslip</h5>
+                                <span class="badge bg-secondary" id="sample-data-badge">Sample data</span>
+                            </div>
+                            
+                            <div class="card-body">
+                                <div id="payslip-loading" class="text-center py-5 d-none">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading payslip...</span>
+                                    </div>
+                                    <p class="mt-2 text-muted">Loading payslip...</p>
+                                </div>
+
+                                <div id="payslip-error" class="text-center py-5 d-none">
+                                    <i class="bi bi-exclamation-triangle text-danger" style="font-size: 3rem;"></i>
+                                    <h4 class="mt-3">Unable to Load Payslip</h4>
+                                    <p class="text-muted" id="payslip-error-message">An error occurred while fetching the payslip.</p>
+                                    <button type="button" class="btn btn-primary mt-2" id="btn-retry-payslip">
+                                        <i class="bi bi-arrow-clockwise me-1"></i> Retry
+                                    </button>
+                                </div>
+
+                                <div id="payslip-empty" class="text-center py-5 d-none">
+                                    <i class="bi bi-file-earmark-text text-muted" style="font-size: 3rem;"></i>
+                                    <h4 class="mt-3">No Payslip Selected</h4>
+                                    <p class="text-muted">Select an employee from the list to view their payslip.</p>
+                                </div>
+
+                                <div id="payslip-content" class="d-none">
+                                    <div class="payslip-header mb-4">
+                                        <div class="row g-3 mb-3">
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label fw-medium text-muted mb-1">Employee Name</label>
+                                                <p class="mb-0 fw-bold fs-5" id="payslip-employee-name">—</p>
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label fw-medium text-muted mb-1">Employee ID</label>
+                                                <p class="mb-0 fw-bold" id="payslip-employee-id">—</p>
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label fw-medium text-muted mb-1">Client</label>
+                                                <p class="mb-0" id="payslip-client-name">—</p>
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label fw-medium text-muted mb-1">Pay Period</label>
+                                                <p class="mb-0 fw-bold" id="payslip-pay-period">—</p>
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label fw-medium text-muted mb-1">Status</label>
+                                                <p class="mb-0" id="payslip-status">—</p>
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label fw-medium text-muted mb-1">Generated On</label>
+                                                <p class="mb-0" id="payslip-generated-date">—</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-4">
+                                        <div class="col-12 col-md-6">
+                                            <div class="card h-100">
+                                                <div class="card-header bg-light">
+                                                    <h6 class="mb-0"><i class="bi bi-cash-coin me-1"></i> Earnings</h6>
+                                                </div>
+                                                <div class="card-body p-0">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-sm mb-0" id="earnings-table">
+                                                            <thead class="table-light">
+                                                                <tr>
+                                                                    <th scope="col">Component</th>
+                                                                    <th scope="col" class="text-end">Amount</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                                <div class="card-footer bg-light">
+                                                    <div class="d-flex justify-content-between fw-bold">
+                                                        <span>Gross Total</span>
+                                                        <span id="payslip-gross-total">—</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-6">
+                                            <div class="card h-100">
+                                                <div class="card-header bg-light">
+                                                    <h6 class="mb-0"><i class="bi bi-dash-circle me-1"></i> Deductions</h6>
+                                                </div>
+                                                <div class="card-body p-0">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-sm mb-0" id="deductions-table">
+                                                            <thead class="table-light">
+                                                                <tr>
+                                                                    <th scope="col">Component</th>
+                                                                    <th scope="col" class="text-end">Amount</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                                <div class="card-footer bg-light">
+                                                    <div class="d-flex justify-content-between fw-bold">
+                                                        <span>Total Deductions</span>
+                                                        <span id="payslip-deduction-total">—</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="net-pay-section card mt-4">
+                                        <div class="card-body text-center py-4">
+                                            <div class="row align-items-center">
+                                                <div class="col-12 col-md-6 text-md-start mb-3 mb-md-0">
+                                                    <label class="form-label fw-medium text-muted mb-1">Net Pay</label>
+                                                    <p class="mb-0 fw-bold fs-2 text-success" id="payslip-net-pay">—</p>
+                                                </div>
+                                                <div class="col-12 col-md-6 text-md-end">
+                                                    <button type="button" class="btn btn-outline-primary" id="btn-print-payslip">
+                                                        <i class="bi bi-printer me-1"></i> Print Payslip
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-secondary ms-2" id="btn-download-payslip">
+                                                        <i class="bi bi-download me-1"></i> Download PDF
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../services/payroll-service.js"></script>
+    <script src="payslip.js"></script>
+    <script src="../../assets/js/component-loader.js"></script>
+</body>
+</html>
