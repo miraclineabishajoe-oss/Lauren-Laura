@@ -17,20 +17,22 @@
     <div class="main-area">
     <div class="page-wrapper">
         <header class="page-header">
-            <div class="container-fluid">
-                <div class="row align-items-center">
-                    <div class="col-12 col-md-6">
-                        <nav aria-label="breadcrumb" class="mb-2">
-                            <ol class="breadcrumb mb-0">
-                                <li class="breadcrumb-item"><a href="../../dashboard.html">Dashboard</a></li>
-                                <li class="breadcrumb-item"><a href="#">Reports</a></li>
-                                <li class="breadcrumb-item active" aria-current="page">Reports</li>
-                            </ol>
-                        </nav>
-                        <h1 class="page-title mb-0">Reports</h1>
-                    </div>
-                    <div class="col-12 col-md-6 text-md-end mt-3 mt-md-0">
-                        <span class="badge bg-secondary me-2" id="sample-data-badge">Sample data</span>
+<div class="container-fluid">
+    <div class="row align-items-center">
+        <div class="col-12 col-md-6">
+            <div id="page-header-area" data-title="Reports" data-subtitle="Report management and analytics" data-breadcrumb="Home,Reports,Reports" data-action-text="Create Report"></div>
+                        </div>
+                        <div class="col-12 col-md-6 text-md-end mt-3 mt-md-0">
+                            <button type="button" class="btn btn-primary" id="report-type-payroll">
+                                <i class="bi bi-person-check me-1"></i> Payroll Report
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary ms-2" id="report-type-compliance">
+                                <i class="bi bi-shield-check me-1"></i> Compliance Report
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary ms-2" id="report-type-billing">
+                                <i class="bi bi-receipt me-1"></i> Billing Report
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

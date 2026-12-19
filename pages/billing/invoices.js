@@ -86,8 +86,8 @@ const InvoiceListPage = (function () {
         try {
             const clients = await BillingService.getInvoices();
             // Extract unique clients from invoices
-            const uniqueClients = [...new Set(clients.data.map(i => i.clientId))];
-            populateSelectWithIds(elements.filterClient, uniqueClients);
+            const uniqueClients = clients.data.map(i => ({ id: i.clientId, name: i.clientName }));
+            populateSelectWithIds(elements.filterClient, uniqueClients.map(i => i.id), uniqueClients.map(i => i.name));
 
             const billingPeriods = [...new Set(clients.data.map(i => i.billingPeriod))];
             populateSelectWithBillingPeriods(elements.filterBillingPeriod, billingPeriods);
@@ -99,16 +99,14 @@ const InvoiceListPage = (function () {
         }
     }
 
-    function populateSelectWithIds(selectEl, ids) {
+function populateSelectWithIds(selectEl, ids, clientNames) {
         selectEl.innerHTML = '<option value="">All Clients</option>';
-        ids.forEach(id => {
-            const client = BillingService.getInvoices().data.find(i => i.clientId === id);
-            if (client) {
-                const option = document.createElement('option');
-                option.value = client.clientId;
-                option.textContent = client.clientName;
-                selectEl.appendChild(option);
-            }
+        ids.forEach((id, index) => {
+            const clientName = clientNames[index] || 'Client ' + id;
+            const option = document.createElement('option');
+            option.value = id;
+            option.textContent = clientName;
+            selectEl.appendChild(option);
         });
     }
 

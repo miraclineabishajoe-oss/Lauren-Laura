@@ -7,9 +7,21 @@ const DocumentService = (function () {
         { id: 5, name: 'Stark Industries' }
     ];
 
-    const sampleCategories = ['Contract', 'Compliance', 'HR', 'Finance', 'IT', 'Operations', 'Legal'];
+    const sampleEstablishments = [
+        { id: 1, clientId: 1, name: 'Acme HQ - Mumbai', state: 'Maharashtra' },
+        { id: 2, clientId: 1, name: 'Acme Branch - Pune', state: 'Maharashtra' },
+        { id: 3, clientId: 2, name: 'Globex Factory - Chennai', state: 'Tamil Nadu' },
+        { id: 4, clientId: 2, name: 'Globex Office - Bangalore', state: 'Karnataka' },
+        { id: 5, clientId: 3, name: 'Initech Campus - Hyderabad', state: 'Telangana' },
+        { id: 6, clientId: 4, name: 'Wayne HQ - Delhi', state: 'Delhi' },
+        { id: 7, clientId: 4, name: 'Wayne Plant - Gurgaon', state: 'Haryana' },
+        { id: 8, clientId: 5, name: 'Stark Tower - Mumbai', state: 'Maharashtra' },
+        { id: 9, clientId: 5, name: 'Stark R&D - Pune', state: 'Maharashtra' }
+    ];
 
-    const sampleDocumentStatuses = ['Pending Approval', 'Approved', 'Sent Back'];
+    const statutoryTypes = ['EPF', 'ESI', 'PT', 'LWF'];
+    const applicableOptions = ['Yes', 'No', 'Not Confirmed'];
+    const approvalStatuses = ['Pending Approval', 'Approved', 'Sent Back'];
 
     const sampleDocuments = [
         {
@@ -18,7 +30,9 @@ const DocumentService = (function () {
             category: 'HR',
             clientId: 1,
             clientName: 'Acme Corporation',
-            linkedRecord: 'Employee Handbook Policy',
+            establishmentId: 1,
+            establishmentName: 'Acme HQ - Mumbai',
+            state: 'Maharashtra',
             issueDate: '2025-01-15',
             expiryDate: '2026-01-15',
             version: '2.0',
@@ -39,7 +53,8 @@ const DocumentService = (function () {
             category: 'Legal',
             clientId: 1,
             clientName: 'Acme Corporation',
-            linkedRecord: 'Privacy Policy v3.0',
+            establishmentId: 1,
+            establishmentName: 'Acme HQ - Mumbai',
             issueDate: '2025-02-10',
             expiryDate: '2027-02-10',
             version: '3.0',
@@ -67,7 +82,8 @@ const DocumentService = (function () {
             category: 'Legal',
             clientId: 2,
             clientName: 'Globex Industries',
-            linkedRecord: 'NDA Template',
+            establishmentId: 3,
+            establishmentName: 'Globex Factory - Chennai',
             issueDate: '2025-03-01',
             expiryDate: '2026-03-01',
             version: '1.0',
@@ -79,8 +95,8 @@ const DocumentService = (function () {
             name: 'Q4 Financial Report',
             category: 'Finance',
             clientId: 2,
-            clientName: 'Globex Industries',
-            linkedRecord: 'FY 2025 Financials',
+            establishmentId: 3,
+            establishmentName: 'Globex Factory - Chennai',
             issueDate: '2025-04-01',
             expiryDate: '2025-05-01',
             version: '1.0',
@@ -114,8 +130,8 @@ const DocumentService = (function () {
             name: 'Service Level Agreement',
             category: 'Contract',
             clientId: 3,
-            clientName: 'Initech Solutions',
-            linkedRecord: 'SLA Document',
+            establishmentId: 5,
+            establishmentName: 'Initech Campus - Hyderabad',
             issueDate: '2025-05-15',
             expiryDate: '2026-05-15',
             version: '1.5',
@@ -127,8 +143,8 @@ const DocumentService = (function () {
             name: 'IT Security Policy',
             category: 'IT',
             clientId: 3,
-            clientName: 'Initech Solutions',
-            linkedRecord: 'Security Policy v2.0',
+            establishmentId: 5,
+            establishmentName: 'Initech Campus - Hyderabad',
             issueDate: '2025-06-01',
             expiryDate: '2026-06-01',
             version: '2.0',
@@ -148,8 +164,8 @@ const DocumentService = (function () {
             name: 'Compliance Checklist',
             category: 'Compliance',
             clientId: 4,
-            clientName: 'Wayne Enterprises',
-            linkedRecord: 'Compliance Standards',
+            establishmentId: 6,
+            establishmentName: 'Wayne Enterprises',
             issueDate: '2025-07-01',
             expiryDate: '2026-07-01',
             version: '1.0',
@@ -161,8 +177,8 @@ const DocumentService = (function () {
             name: 'Operational Manual',
             category: 'Operations',
             clientId: 4,
-            clientName: 'Wayne Enterprises',
-            linkedRecord: 'Ops Manual v1.0',
+            establishmentId: 7,
+            establishmentName: 'Wayne Plant - Gurgaon',
             issueDate: '2025-08-01',
             expiryDate: '2026-08-01',
             version: '1.0',
@@ -182,8 +198,8 @@ const DocumentService = (function () {
             name: 'Budget Approval',
             category: 'Finance',
             clientId: 5,
-            clientName: 'Stark Industries',
-            linkedRecord: 'FY 2026 Budget',
+            establishmentId: 8,
+            establishmentName: 'Stark Tower - Mumbai',
             issueDate: '2025-09-01',
             expiryDate: '2026-09-30',
             version: '1.0',
@@ -221,6 +237,16 @@ const DocumentService = (function () {
     }
 
     return {
+        async getClients() {
+            await simulateDelay(200);
+            return [...sampleClients];
+        },
+
+        async getEstablishments() {
+            await simulateDelay(300);
+            return [...sampleEstablishments];
+        },
+
         async getDocuments(filters = {}) {
             await simulateDelay(600);
             await simulateError(false);
@@ -253,6 +279,22 @@ const DocumentService = (function () {
                 throw new Error('Document not found');
             }
             return { ...document };
+        },
+
+        async getEstablishmentsForClient(clientId) {
+            await simulateDelay(300);
+            await simulateError(false);
+            return sampleEstablishments.filter(e => e.clientId === parseInt(clientId, 10));
+        },
+
+        async getApplicableOptions() {
+            await simulateDelay(100);
+            return [...applicableOptions];
+        },
+
+        async getApprovalStatuses() {
+            await simulateDelay(100);
+            return [...approvalStatuses];
         }
     };
 })();
