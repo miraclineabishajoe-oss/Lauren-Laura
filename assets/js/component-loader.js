@@ -30,9 +30,50 @@ function highlightCurrentLink() {
   });
 }
 
+// Fills the page header with the words the page gave it
+function fillPageHeader(box) {
+  box.querySelector("#ph-title").textContent = box.dataset.title || "";
+  box.querySelector("#ph-subtitle").textContent = box.dataset.subtitle || "";
+
+  // Path line, for example "Home,Payroll,Payroll Runs"
+  const crumbs = (box.dataset.breadcrumb || "").split(",");
+  const crumbList = box.querySelector("#ph-breadcrumb");
+  crumbs.forEach(function (name, index) {
+    name = name.trim();
+    if (!name) return;
+    const item = document.createElement("li");
+    item.className = "breadcrumb-item";
+    if (index === crumbs.length - 1) {
+      item.classList.add("active");
+      item.textContent = name;
+    } else if (name === "Home") {
+      const link = document.createElement("a");
+      link.href = APP_ROOT + "dashboard.html";
+      link.textContent = name;
+      item.appendChild(link);
+    } else {
+      item.textContent = name;
+    }
+    crumbList.appendChild(item);
+  });
+
+  // Button on the right (only shows if the page asked for one)
+  if (box.dataset.actionText) {
+    const button = box.querySelector("#ph-action");
+    button.textContent = box.dataset.actionText;
+    button.classList.remove("d-none");
+  }
+}
+
 async function startApp() {
   await loadComponent("sidebar-area", "components/sidebar.html");
   await loadComponent("topbar-area", "components/topbar.html");
+
+  const headerBox = document.getElementById("page-header-area");
+  if (headerBox) {
+    await loadComponent("page-header-area", "components/page-header.html");
+    fillPageHeader(headerBox);
+  }
 
   fixSidebarLinks();
   highlightCurrentLink();
