@@ -31,6 +31,7 @@ const InvoiceListPage = (function () {
         tableContainer: null,
         tableBody: null,
         invoiceCount: null,
+        errorMessage: null,
         viewModal: null,
         viewModalBody: null
     };
@@ -51,6 +52,7 @@ const InvoiceListPage = (function () {
         elements.tableContainer = document.getElementById('table-container');
         elements.tableBody = document.getElementById('invoices-body');
         elements.invoiceCount = document.getElementById('record-count');
+        elements.errorMessage = document.getElementById('error-message');
         elements.viewModal = new bootstrap.Modal(document.getElementById('view-invoice-modal'));
         elements.viewModalBody = document.getElementById('view-invoice-modal-body');
     }
@@ -86,13 +88,18 @@ const InvoiceListPage = (function () {
         try {
             const clients = await BillingService.getInvoices();
             // Extract unique clients from invoices
-            const uniqueClients = clients.data.map(i => ({ id: i.clientId, name: i.clientName }));
-            populateSelectWithIds(elements.filterClient, uniqueClients.map(i => i.id), uniqueClients.map(i => i.name));
+            const clientMap = new Map();
+            clients.data.forEach(i => {
+                if (!clientMap.has(i.clientId)) {
+                    clientMap.set(i.clientId, i.clientName);
+                }
+            });
+            populateSelectWithIds(elements.filterClient, Array.from(clientMap.keys()), Array.from(clientMap.values()));
 
             const billingPeriods = [...new Set(clients.data.map(i => i.billingPeriod))];
             populateSelectWithBillingPeriods(elements.filterBillingPeriod, billingPeriods);
 
-            const paymentStatuses = ['All Statuses', 'Paid', 'Pending', 'Partially Paid', 'Overdue'];
+            const paymentStatuses = ['Paid', 'Pending', 'Partially Paid', 'Overdue'];
             populateSelect(elements.filterPaymentStatus, paymentStatuses, null, null, 'All Statuses');
         } catch (error) {
             console.error('Failed to load filter options:', error);
@@ -106,6 +113,17 @@ function populateSelectWithIds(selectEl, ids, clientNames) {
             const option = document.createElement('option');
             option.value = id;
             option.textContent = clientName;
+            selectEl.appendChild(option);
+        });
+    }
+
+    function populateSelect(selectEl, items, valueKey, labelKey, defaultLabel, transformFn = null) {
+        if (!selectEl) return;
+        selectEl.innerHTML = `<option value="">${defaultLabel}</option>`;
+        items.forEach(item => {
+            const option = document.createElement('option');
+            option.value = valueKey ? item[valueKey] : (transformFn ? transformFn(item) : item);
+            option.textContent = labelKey ? item[labelKey] : (transformFn ? transformFn(item) : item);
             selectEl.appendChild(option);
         });
     }

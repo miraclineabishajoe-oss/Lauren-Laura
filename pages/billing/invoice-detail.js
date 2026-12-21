@@ -2,8 +2,6 @@ const InvoiceDetailPage = (function () {
     let currentInvoiceNumber = null;
 
     const elements = {
-        viewModal: null,
-        viewModalBody: null,
         invoiceNumber: null,
         invoiceDate: null,
         clientName: null,
@@ -17,8 +15,6 @@ const InvoiceDetailPage = (function () {
     };
 
     function initElements() {
-        elements.viewModal = new bootstrap.Modal(document.getElementById('view-invoice-modal'));
-        elements.viewModalBody = document.getElementById('view-invoice-modal-body');
         elements.invoiceNumber = document.getElementById('detail-invoice-number');
         elements.invoiceDate = document.getElementById('detail-invoice-date');
         elements.clientName = document.getElementById('detail-client-name');
@@ -31,12 +27,19 @@ const InvoiceDetailPage = (function () {
         elements.paymentStatus = document.getElementById('summary-payment-status');
     }
 
-    function showModal(invoiceNumber) {
-        currentInvoiceNumber = invoiceNumber;
-        elements.viewModal.show();
+    function showMessage(message) {
+        elements.lineItemsBody.innerHTML = `
+            <tr>
+                <td colspan="4" class="text-center py-4 text-muted">
+                    <i class="bi bi-exclamation-triangle text-danger me-1"></i>
+                    ${escapeHtml(message)}
+                </td>
+            </tr>
+        `;
     }
 
     async function loadInvoice(invoiceNumber) {
+        currentInvoiceNumber = invoiceNumber;
         try {
             const invoice = await BillingService.getInvoiceById(invoiceNumber);
 
@@ -48,7 +51,8 @@ const InvoiceDetailPage = (function () {
             elements.dueDate.textContent = formatDate(invoice.dueDate);
             elements.taxAmount.textContent = formatCurrency(invoice.taxAmount);
             elements.totalAmount.textContent = formatCurrency(invoice.totalAmount);
-            elements.paymentStatus.innerHTML = `<span class="badge bg-${getPaymentStatusBadgeClass(invoice.paymentStatus)}">${escapeHtml(invoice.paymentStatus)}</span>`;
+            elements.paymentStatus.className = `badge bg-${getPaymentStatusBadgeClass(invoice.paymentStatus)}`;
+            elements.paymentStatus.textContent = invoice.paymentStatus;
 
             // Render line items
             elements.lineItemsBody.innerHTML = invoice.lineItems.map(item => `
@@ -62,12 +66,7 @@ const InvoiceDetailPage = (function () {
 
         } catch (error) {
             console.error('Failed to load invoice:', error);
-            elements.viewModalBody.innerHTML = `
-                <div class="text-center py-4">
-                    <i class="bi bi-exclamation-triangle text-danger" style="font-size: 2rem;"></i>
-                    <p class="mt-2">Invoice not found.</p>
-                </div>
-            `;
+            showMessage('Invoice not found.');
         }
     }
 
@@ -101,12 +100,9 @@ const InvoiceDetailPage = (function () {
         const invoiceNumber = urlParams.get('invoiceNumber');
 
         if (invoiceNumber) {
-            showModal(invoiceNumber);
             loadInvoice(invoiceNumber);
         } else {
-            // Fallback: show first invoice or message
-            elements.viewModal.show();
-            elements.viewModalBody.innerHTML = '<p>No invoice number specified.</p>';
+            showMessage('No invoice number specified.');
         }
     }
 

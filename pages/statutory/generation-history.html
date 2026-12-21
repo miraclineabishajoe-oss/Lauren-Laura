@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statutory Generation History - HRMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="../../assets/css/variables.css" rel="stylesheet">
+    <link href="../../assets/css/components.css" rel="stylesheet">
+    <link href="../../assets/css/app.css" rel="stylesheet">
+    <link href="../../assets/css/responsive.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <div id="sidebar-area"></div>
+    <div id="topbar-area"></div>
+    <div class="main-area">
+        <div class="page-wrapper">
+            <header class="page-header">
+                <div class="container-fluid">
+                    <div class="row align-items-center">
+                        <div class="col-12 col-md-8">
+                            <div id="page-header-area" data-title="Statutory Generation History" data-subtitle="Fictional sample log of generated statutory outputs" data-breadcrumb="Home,Statutory,Generation History"></div>
+                        </div>
+                        <div class="col-12 col-md-4 text-md-end mt-3 mt-md-0">
+                            <span class="badge bg-secondary" id="sample-data-badge">Sample data</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="page-content">
+                <div class="container-fluid">
+                    <div class="alert alert-light border small mb-4" role="note">
+                        <i class="bi bi-info-circle text-primary me-1"></i>
+                        <strong>Sample data notice:</strong> All output names, reporting periods, dates, rule versions, reviewer details, and export file names shown here are fictional placeholders only — not actual statutory filing dates or documents.
+                    </div>
+
+                    <section class="filter-section card mb-4">
+                        <div class="card-body">
+                            <form id="filter-form" class="row g-3 align-items-end">
+                                <div class="col-12 col-sm-6 col-lg-3">
+                                    <label for="filter-client" class="form-label fw-medium">Client</label>
+                                    <select class="form-select" id="filter-client" aria-label="Filter by client">
+                                        <option value="">All Clients</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-6 col-lg-3">
+                                    <label for="filter-output" class="form-label fw-medium">Output</label>
+                                    <select class="form-select" id="filter-output" aria-label="Filter by output">
+                                        <option value="">All Outputs</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-6 col-lg-2">
+                                    <label for="filter-period" class="form-label fw-medium">Period</label>
+                                    <select class="form-select" id="filter-period" aria-label="Filter by period">
+                                        <option value="">All Periods</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-6 col-lg-2">
+                                    <label for="filter-status" class="form-label fw-medium">Status</label>
+                                    <select class="form-select" id="filter-status" aria-label="Filter by status">
+                                        <option value="">All Statuses</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-lg-2 d-flex">
+                                    <button type="button" class="btn btn-outline-secondary w-100" id="btn-clear-filters">
+                                        <i class="bi bi-x-circle me-1"></i> Clear
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+
+                    <section class="table-section card">
+                        <div class="card-header d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2">
+                            <h5 class="mb-0">Generation History</h5>
+                            <small class="text-muted">View only — fictional sample records</small>
+                        </div>
+                        <div class="card-body p-0">
+                            <div id="loading-state" class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-2 mb-0 text-muted">Loading generation history...</p>
+                            </div>
+
+                            <div id="error-state" class="text-center py-5 d-none">
+                                <i class="bi bi-exclamation-triangle text-danger" style="font-size: 3rem;"></i>
+                                <h4 class="mt-3">Unable to Load Data</h4>
+                                <p class="text-muted" id="error-message">An error occurred while loading generation history.</p>
+                                <button type="button" class="btn btn-primary mt-2" id="btn-retry">
+                                    <i class="bi bi-arrow-clockwise me-1"></i> Retry
+                                </button>
+                            </div>
+
+                            <div id="empty-state" class="text-center py-5 d-none">
+                                <i class="bi bi-inbox text-muted" style="font-size: 3rem;"></i>
+                                <h4 class="mt-3">No Generation History Found</h4>
+                                <p class="text-muted mb-0">No sample records match the selected filters.</p>
+                            </div>
+
+                            <div id="table-container" class="d-none">
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-striped mb-0" id="generation-history-table" role="grid">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th scope="col">Output Name</th>
+                                                <th scope="col">Client</th>
+                                                <th scope="col">Period</th>
+                                                <th scope="col">Generated On</th>
+                                                <th scope="col">Generated By</th>
+                                                <th scope="col">Reviewer</th>
+                                                <th scope="col">Status</th>
+                                                <th scope="col" class="text-end">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="generation-history-body">
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center flex-wrap gap-2 p-3">
+                                    <div class="text-muted small" id="record-count">Showing 0 records</div>
+                                    <span class="text-muted small">Sample data only — no real downloads or exports</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- View Generation Details Modal -->
+    <div class="modal fade" id="details-modal" tabindex="-1" aria-labelledby="details-modal-label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title mb-0" id="details-modal-label">Generation Details</h5>
+                        <small class="text-muted">Fictional sample record</small>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="modal-loading-state" class="text-center py-4 d-none">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading details...</span>
+                        </div>
+                        <p class="mt-2 mb-0 text-muted">Loading record details...</p>
+                    </div>
+
+                    <div id="modal-error-state" class="alert alert-danger d-none" role="alert">
+                        Unable to load generation record details.
+                    </div>
+
+                    <div id="modal-details-content" class="d-none">
+                        <!-- A. Generation Information -->
+                        <section class="mb-4">
+                            <h6 class="border-bottom pb-2 mb-3">Generation Information</h6>
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label text-muted small mb-0">Output Name</label>
+                                    <p class="mb-0 fw-medium" id="detail-output-name">—</p>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label text-muted small mb-0">Client</label>
+                                    <p class="mb-0 fw-medium" id="detail-client">—</p>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label text-muted small mb-0">Period (Sample)</label>
+                                    <p class="mb-0" id="detail-period">—</p>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label text-muted small mb-0">Generated On (Sample)</label>
+                                    <p class="mb-0" id="detail-generated-on">—</p>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label text-muted small mb-0">Generated By</label>
+                                    <p class="mb-0" id="detail-generated-by">—</p>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label text-muted small mb-0">Current Status</label>
+                                    <p class="mb-0" id="detail-status">—</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- B. Source Inputs -->
+                        <section class="mb-4">
+                            <h6 class="border-bottom pb-2 mb-3">Source Inputs <span class="badge bg-light text-dark border ms-1 fw-normal">Placeholder</span></h6>
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label text-muted small mb-0">Sample Employee Dataset</label>
+                                    <p class="mb-0"><code id="detail-employee-dataset">—</code></p>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label text-muted small mb-0">Sample Establishment Reference</label>
+                                    <p class="mb-0"><code id="detail-establishment-ref">—</code></p>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label text-muted small mb-0">Sample Period Input</label>
+                                    <p class="mb-0" id="detail-period-input">—</p>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label text-muted small mb-0">Sample Source Record Reference</label>
+                                    <p class="mb-0"><code id="detail-source-record-ref">—</code></p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- C. Rule Version -->
+                        <section class="mb-4">
+                            <h6 class="border-bottom pb-2 mb-3">Rule Version</h6>
+                            <p class="mb-1"><code id="detail-rule-version">—</code></p>
+                            <small class="text-muted">Fictional placeholder version only — no actual statutory rules or calculations.</small>
+                        </section>
+
+                        <!-- D. Reviewer Information -->
+                        <section class="mb-4">
+                            <h6 class="border-bottom pb-2 mb-3">Reviewer Information</h6>
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-4">
+                                    <label class="form-label text-muted small mb-0">Reviewer Name</label>
+                                    <p class="mb-0 fw-medium" id="detail-reviewer-name">—</p>
+                                </div>
+                                <div class="col-12 col-sm-4">
+                                    <label class="form-label text-muted small mb-0">Review Status</label>
+                                    <p class="mb-0" id="detail-review-status">—</p>
+                                </div>
+                                <div class="col-12 col-sm-4">
+                                    <label class="form-label text-muted small mb-0">Sample Review Reference</label>
+                                    <p class="mb-0"><code id="detail-review-reference">—</code></p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- E. Export Evidence -->
+                        <section>
+                            <h6 class="border-bottom pb-2 mb-3">Export Evidence <span class="badge bg-secondary ms-1 fw-normal">File names only</span></h6>
+                            <ul class="list-group list-group-flush border rounded" id="detail-export-evidence">
+                            </ul>
+                            <small class="text-muted d-block mt-2">Fictional file names only. No actual files or downloads are available.</small>
+                        </section>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../services/compliance-service.js"></script>
+    <script src="generation-history.js"></script>
+    <script src="../../assets/js/component-loader.js"></script>
+</body>
+</html>
