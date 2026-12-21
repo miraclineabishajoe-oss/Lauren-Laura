@@ -28,7 +28,12 @@ const PayrollService = (function () {
         'Pending Approval': 'warning',
         'Approved': 'primary',
         'Completed': 'success',
-        'Failed': 'danger'
+        'Failed': 'danger',
+        'Sent Back': 'warning',
+        'Active': 'success',
+        'Historical': 'secondary',
+        'Scheduled': 'info',
+        'Inactive': 'dark'
     };
 
     function generatePayrollRuns() {
@@ -227,6 +232,185 @@ const PayrollService = (function () {
     let nextStructureId = 6;
     let nextComponentId = 9;
 
+    const samplePayrollRunLines = {
+        1: [
+            { employeeId: 'EMP-001', employeeName: 'Sarah Mitchell', gross: '$6,500.00', deductions: '$920.00', net: '$5,580.00', status: 'Pending Approval' },
+            { employeeId: 'EMP-002', employeeName: 'James Carter', gross: '$5,800.00', deductions: '$780.00', net: '$5,020.00', status: 'Pending Approval' },
+            { employeeId: 'EMP-003', employeeName: 'Emily Rodriguez', gross: '$7,200.00', deductions: '$1,050.00', net: '$6,150.00', status: 'Pending Approval' },
+            { employeeId: 'EMP-004', employeeName: 'Michael Chen', gross: '$5,400.00', deductions: '$710.00', net: '$4,690.00', status: 'Pending Approval' },
+            { employeeId: 'EMP-005', employeeName: 'Lisa Thompson', gross: '$6,100.00', deductions: '$840.00', net: '$5,260.00', status: 'Approved' }
+        ],
+        2: [
+            { employeeId: 'EMP-010', employeeName: 'David Park', gross: '$8,000.00', deductions: '$1,200.00', net: '$6,800.00', status: 'Pending Approval' },
+            { employeeId: 'EMP-011', employeeName: 'Amanda Foster', gross: '$6,400.00', deductions: '$890.00', net: '$5,510.00', status: 'Approved' },
+            { employeeId: 'EMP-012', employeeName: 'Robert Kim', gross: '$5,900.00', deductions: '$760.00', net: '$5,140.00', status: 'Pending Approval' }
+        ],
+        3: [
+            { employeeId: 'EMP-020', employeeName: 'Jennifer Wu', gross: '$7,100.00', deductions: '$980.00', net: '$6,120.00', status: 'Approved' },
+            { employeeId: 'EMP-021', employeeName: 'Christopher Lee', gross: '$6,250.00', deductions: '$830.00', net: '$5,420.00', status: 'Pending Approval' },
+            { employeeId: 'EMP-022', employeeName: 'Nicole Brown', gross: '$5,600.00', deductions: '$740.00', net: '$4,860.00', status: 'Pending Approval' },
+            { employeeId: 'EMP-023', employeeName: 'Daniel Garcia', gross: '$6,800.00', deductions: '$950.00', net: '$5,850.00', status: 'Draft' }
+        ],
+        4: []
+    };
+
+    function getDefaultPayrollRunLines() {
+        return [
+            { employeeId: 'EMP-101', employeeName: 'Olivia Bennett', gross: '$5,200.00', deductions: '$680.00', net: '$4,520.00', status: 'Pending Approval' },
+            { employeeId: 'EMP-102', employeeName: 'Noah Patel', gross: '$6,000.00', deductions: '$820.00', net: '$5,180.00', status: 'Pending Approval' },
+            { employeeId: 'EMP-103', employeeName: 'Ava Morales', gross: '$4,850.00', deductions: '$610.00', net: '$4,240.00', status: 'Approved' }
+        ];
+    }
+
+    const sampleAssignmentEmployees = [
+        { id: 101, name: 'Sarah Mitchell', employeeId: 'EMP-001' },
+        { id: 102, name: 'James Carter', employeeId: 'EMP-002' },
+        { id: 103, name: 'Emily Rodriguez', employeeId: 'EMP-003' },
+        { id: 104, name: 'Michael Chen', employeeId: 'EMP-004' },
+        { id: 105, name: 'Lisa Thompson', employeeId: 'EMP-005' },
+        { id: 201, name: 'David Park', employeeId: 'EMP-010' },
+        { id: 202, name: 'Amanda Foster', employeeId: 'EMP-011' }
+    ];
+
+    const sampleAssignmentStatuses = [
+        'Active',
+        'Historical',
+        'Scheduled',
+        'Inactive'
+    ];
+
+    const sampleSalaryAssignments = [
+        {
+            id: 1,
+            employeeDbId: 101,
+            employeeId: 'EMP-001',
+            employeeName: 'Sarah Mitchell',
+            clientId: 1,
+            clientName: 'Acme Corporation',
+            structureId: 1,
+            structureName: 'Executive Management Structure',
+            effectiveFrom: '2026-01-01',
+            effectiveTo: '2026-06-30',
+            status: 'Historical'
+        },
+        {
+            id: 2,
+            employeeDbId: 101,
+            employeeId: 'EMP-001',
+            employeeName: 'Sarah Mitchell',
+            clientId: 1,
+            clientName: 'Acme Corporation',
+            structureId: 2,
+            structureName: 'Senior Engineer Structure',
+            effectiveFrom: '2026-07-01',
+            effectiveTo: '',
+            status: 'Active'
+        },
+        {
+            id: 3,
+            employeeDbId: 102,
+            employeeId: 'EMP-002',
+            employeeName: 'James Carter',
+            clientId: 2,
+            clientName: 'Globex Industries',
+            structureId: 2,
+            structureName: 'Senior Engineer Structure',
+            effectiveFrom: '2026-04-01',
+            effectiveTo: '',
+            status: 'Active'
+        },
+        {
+            id: 4,
+            employeeDbId: 103,
+            employeeId: 'EMP-003',
+            employeeName: 'Emily Rodriguez',
+            clientId: 3,
+            clientName: 'Initech Solutions',
+            structureId: 3,
+            structureName: 'Sales Team Structure',
+            effectiveFrom: '2026-03-01',
+            effectiveTo: '',
+            status: 'Active'
+        },
+        {
+            id: 5,
+            employeeDbId: 104,
+            employeeId: 'EMP-004',
+            employeeName: 'Michael Chen',
+            clientId: 4,
+            clientName: 'Wayne Enterprises',
+            structureId: 4,
+            structureName: 'Junior Developer Structure',
+            effectiveFrom: '2026-02-01',
+            effectiveTo: '2026-08-31',
+            status: 'Historical'
+        },
+        {
+            id: 6,
+            employeeDbId: 105,
+            employeeId: 'EMP-005',
+            employeeName: 'Lisa Thompson',
+            clientId: 5,
+            clientName: 'Stark Industries',
+            structureId: 5,
+            structureName: 'HR & Admin Structure',
+            effectiveFrom: '2026-05-01',
+            effectiveTo: '',
+            status: 'Active'
+        }
+    ];
+
+    let nextAssignmentId = 7;
+
+    function isValidIsoDate(dateStr) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr || '')) {
+            return false;
+        }
+        const [year, month, day] = dateStr.split('-').map(Number);
+        const dt = new Date(Date.UTC(year, month - 1, day));
+        return dt.getUTCFullYear() === year && dt.getUTCMonth() === month - 1 && dt.getUTCDate() === day;
+    }
+
+    function getPreviousDayIso(isoDate) {
+        const [year, month, day] = isoDate.split('-').map(Number);
+        const prev = new Date(Date.UTC(year, month - 1, day));
+        prev.setUTCDate(prev.getUTCDate() - 1);
+        const y = prev.getUTCFullYear();
+        const m = String(prev.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(prev.getUTCDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    }
+
+    function dateRangesOverlap(startA, endA, startB, endB) {
+        const effectiveEndA = endA || '9999-12-31';
+        const effectiveEndB = endB || '9999-12-31';
+        return startA <= effectiveEndB && startB <= effectiveEndA;
+    }
+
+    function validateAssignmentPayload(data) {
+        if (!data.employeeDbId) {
+            throw new Error('Employee is required.');
+        }
+        if (!data.clientId) {
+            throw new Error('Client is required.');
+        }
+        if (!data.structureId) {
+            throw new Error('Salary structure is required.');
+        }
+        if (!data.effectiveFrom || !isValidIsoDate(data.effectiveFrom)) {
+            throw new Error('A valid Effective From date is required.');
+        }
+        if (data.effectiveTo && !isValidIsoDate(data.effectiveTo)) {
+            throw new Error('Effective To date must be valid.');
+        }
+        if (data.effectiveTo && data.effectiveTo < data.effectiveFrom) {
+            throw new Error('Effective To cannot be earlier than Effective From.');
+        }
+        if (!data.status || !sampleAssignmentStatuses.includes(data.status)) {
+            throw new Error('A valid status is required.');
+        }
+    }
+
     function simulateDelay(ms = 500) {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
@@ -392,6 +576,263 @@ const PayrollService = (function () {
 
         getStatusColor(status) {
             return statusColors[status] || 'secondary';
+        },
+
+        async getPayrollRunReview(runId) {
+            await simulateDelay(500);
+            await simulateError(false);
+
+            const parsedId = parseInt(runId, 10);
+            if (isNaN(parsedId)) {
+                throw new Error('Invalid payroll run ID.');
+            }
+
+            const run = allPayrollRuns.find(r => r.id === parsedId);
+            if (!run) {
+                throw new Error('Payroll run not found.');
+            }
+
+            const lines = Object.prototype.hasOwnProperty.call(samplePayrollRunLines, parsedId)
+                ? samplePayrollRunLines[parsedId]
+                : getDefaultPayrollRunLines();
+
+            return {
+                run: {
+                    ...run,
+                    statusColor: statusColors[run.status] || 'secondary',
+                    reviewComment: run.reviewComment || ''
+                },
+                lines: lines.map(line => ({ ...line }))
+            };
+        },
+
+        async approvePayrollRun(runId) {
+            await simulateDelay(400);
+            await simulateError(false);
+
+            const parsedId = parseInt(runId, 10);
+            const run = allPayrollRuns.find(r => r.id === parsedId);
+            if (!run) {
+                throw new Error('Payroll run not found.');
+            }
+
+            run.status = 'Approved';
+            run.statusColor = statusColors['Approved'];
+
+            return {
+                ...run,
+                reviewComment: run.reviewComment || ''
+            };
+        },
+
+        async sendBackPayrollRun(runId, comment) {
+            await simulateDelay(400);
+            await simulateError(false);
+
+            const trimmedComment = (comment || '').trim();
+            if (!trimmedComment) {
+                throw new Error('A comment is required to send back this payroll run.');
+            }
+
+            const parsedId = parseInt(runId, 10);
+            const run = allPayrollRuns.find(r => r.id === parsedId);
+            if (!run) {
+                throw new Error('Payroll run not found.');
+            }
+
+            run.status = 'Sent Back';
+            run.statusColor = statusColors['Sent Back'];
+            run.reviewComment = trimmedComment;
+
+            return { ...run };
+        },
+
+        async getAssignmentEmployees() {
+            await simulateDelay(200);
+            return sampleAssignmentEmployees.map(emp => ({ ...emp }));
+        },
+
+        async getAssignmentStatuses() {
+            await simulateDelay(150);
+            return [...sampleAssignmentStatuses];
+        },
+
+        async getSalaryAssignments(filters = {}) {
+            await simulateDelay(450);
+            await simulateError(false);
+
+            let filtered = sampleSalaryAssignments.map(a => ({ ...a }));
+
+            if (filters.clientId) {
+                filtered = filtered.filter(a => a.clientId === parseInt(filters.clientId, 10));
+            }
+
+            if (filters.structureId) {
+                filtered = filtered.filter(a => a.structureId === parseInt(filters.structureId, 10));
+            }
+
+            if (filters.status) {
+                filtered = filtered.filter(a => a.status === filters.status);
+            }
+
+            filtered.sort((a, b) => {
+                if (a.employeeName !== b.employeeName) {
+                    return a.employeeName.localeCompare(b.employeeName);
+                }
+                return b.effectiveFrom.localeCompare(a.effectiveFrom);
+            });
+
+            return {
+                data: filtered,
+                total: filtered.length
+            };
+        },
+
+        async getEmployeeAssignmentHistory(employeeDbId) {
+            await simulateDelay(300);
+            const parsedEmployeeId = parseInt(employeeDbId, 10);
+            return sampleSalaryAssignments
+                .filter(a => a.employeeDbId === parsedEmployeeId)
+                .sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom))
+                .map(a => ({ ...a }));
+        },
+
+        async addSalaryAssignment(data) {
+            await simulateDelay(500);
+            await simulateError(false);
+
+            validateAssignmentPayload(data);
+
+            const employeeDbId = parseInt(data.employeeDbId, 10);
+            const clientId = parseInt(data.clientId, 10);
+            const structureId = parseInt(data.structureId, 10);
+
+            const employee = sampleAssignmentEmployees.find(e => e.id === employeeDbId);
+            const client = sampleClients.find(c => c.id === clientId);
+            const structure = sampleSalaryStructures.find(s => s.id === structureId);
+
+            if (!employee) {
+                throw new Error('Selected employee was not found.');
+            }
+            if (!client) {
+                throw new Error('Selected client was not found.');
+            }
+            if (!structure) {
+                throw new Error('Selected salary structure was not found.');
+            }
+
+            const employeeAssignments = sampleSalaryAssignments.filter(a => a.employeeDbId === employeeDbId);
+
+            // Identify an open-ended Active assignment that starts strictly before the new assignment.
+            // It will be preserved as Historical and closed the day before the new Effective From date.
+            const priorOpenActive = employeeAssignments.find(a =>
+                a.status === 'Active' &&
+                !a.effectiveTo &&
+                a.effectiveFrom < data.effectiveFrom
+            );
+
+            // Check overlap against all other assignments for this employee.
+            for (const existing of employeeAssignments) {
+                if (priorOpenActive && existing.id === priorOpenActive.id) {
+                    continue;
+                }
+                if (dateRangesOverlap(data.effectiveFrom, data.effectiveTo, existing.effectiveFrom, existing.effectiveTo)) {
+                    throw new Error(
+                        `Overlapping assignment period detected for ${employee.name} (${existing.effectiveFrom} to ${existing.effectiveTo || 'Present'}).`
+                    );
+                }
+            }
+
+            let closedPrevious = null;
+            if (priorOpenActive) {
+                priorOpenActive.effectiveTo = getPreviousDayIso(data.effectiveFrom);
+                priorOpenActive.status = 'Historical';
+                closedPrevious = { ...priorOpenActive };
+            }
+
+            const newAssignment = {
+                id: nextAssignmentId++,
+                employeeDbId: employee.id,
+                employeeId: employee.employeeId,
+                employeeName: employee.name,
+                clientId: client.id,
+                clientName: client.name,
+                structureId: structure.id,
+                structureName: structure.name,
+                effectiveFrom: data.effectiveFrom,
+                effectiveTo: data.effectiveTo || '',
+                status: data.status
+            };
+
+            sampleSalaryAssignments.push(newAssignment);
+
+            return {
+                assignment: { ...newAssignment },
+                closedPrevious: closedPrevious
+            };
+        },
+
+        async updateSalaryAssignment(id, data) {
+            await simulateDelay(500);
+            await simulateError(false);
+
+            const parsedId = parseInt(id, 10);
+            const existing = sampleSalaryAssignments.find(a => a.id === parsedId);
+            if (!existing) {
+                throw new Error('Salary assignment not found.');
+            }
+
+            validateAssignmentPayload(data);
+
+            // Prevent changing which employee owns an existing assignment record
+            const requestedEmployeeDbId = parseInt(data.employeeDbId, 10);
+            if (requestedEmployeeDbId !== existing.employeeDbId) {
+                throw new Error('Cannot change the employee of an existing salary assignment. Add a new assignment instead.');
+            }
+
+            const employeeDbId = existing.employeeDbId;
+            const clientId = parseInt(data.clientId, 10);
+            const structureId = parseInt(data.structureId, 10);
+
+            const employee = sampleAssignmentEmployees.find(e => e.id === employeeDbId);
+            const client = sampleClients.find(c => c.id === clientId);
+            const structure = sampleSalaryStructures.find(s => s.id === structureId);
+
+            if (!employee) {
+                throw new Error('Selected employee was not found.');
+            }
+            if (!client) {
+                throw new Error('Selected client was not found.');
+            }
+            if (!structure) {
+                throw new Error('Selected salary structure was not found.');
+            }
+
+            // Prevent overlapping effective periods with any other assignment of the same employee
+            const otherAssignments = sampleSalaryAssignments.filter(
+                a => a.employeeDbId === employeeDbId && a.id !== parsedId
+            );
+
+            for (const other of otherAssignments) {
+                if (dateRangesOverlap(data.effectiveFrom, data.effectiveTo, other.effectiveFrom, other.effectiveTo)) {
+                    throw new Error(
+                        `Overlapping assignment period detected for ${employee.name} (${other.effectiveFrom} to ${other.effectiveTo || 'Present'}).`
+                    );
+                }
+            }
+
+            existing.employeeDbId = employee.id;
+            existing.employeeId = employee.employeeId;
+            existing.employeeName = employee.name;
+            existing.clientId = client.id;
+            existing.clientName = client.name;
+            existing.structureId = structure.id;
+            existing.structureName = structure.name;
+            existing.effectiveFrom = data.effectiveFrom;
+            existing.effectiveTo = data.effectiveTo || '';
+            existing.status = data.status;
+
+            return { ...existing };
         }
     };
 })();

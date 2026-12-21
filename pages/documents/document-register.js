@@ -41,7 +41,7 @@ const DocumentRegisterPage = (function () {
         elements.filterForm = document.getElementById('filter-form');
         elements.filterClient = document.getElementById('filter-client');
         elements.filterCategory = document.getElementById('filter-category');
-        elements.filterApprovalStatus = document.getElementById('filter-status');
+        elements.filterApprovalStatus = document.getElementById('filter-approval-status');
         elements.btnApplyFilters = document.getElementById('btn-apply-filters');
         elements.btnClearFilters = document.getElementById('btn-clear-filters');
         elements.btnClearFiltersEmpty = document.getElementById('btn-clear-filters-empty');
@@ -53,6 +53,7 @@ const DocumentRegisterPage = (function () {
         elements.tableContainer = document.getElementById('table-container');
         elements.tableBody = document.getElementById('documents-body');
         elements.documentCount = document.getElementById('record-count');
+        elements.errorMessage = document.getElementById('error-message');
         elements.viewModal = new bootstrap.Modal(document.getElementById('view-document-modal'));
         elements.viewModalBody = document.getElementById('view-document-modal-body');
     }
@@ -89,10 +90,10 @@ const DocumentRegisterPage = (function () {
             const clients = await DocumentService.getClients();
             populateSelect(elements.filterClient, clients, 'id', 'name', 'All Clients');
 
-            const categories = ['All Categories', 'Contract', 'Compliance', 'HR', 'Finance', 'IT', 'Operations', 'Legal'];
+            const categories = ['Contract', 'Compliance', 'HR', 'Finance', 'IT', 'Operations', 'Legal'];
             populateSelect(elements.filterCategory, categories, null, null, 'All Categories');
 
-            const statuses = ['All Statuses', 'Pending Approval', 'Approved', 'Sent Back'];
+            const statuses = ['Pending Approval', 'Approved', 'Sent Back'];
             populateSelect(elements.filterApprovalStatus, statuses, null, null, 'All Statuses');
         } catch (error) {
             console.error('Failed to load filter options:', error);

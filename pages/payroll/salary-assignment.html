@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Salary Assignment - HRMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="../../assets/css/variables.css" rel="stylesheet">
+    <link href="../../assets/css/components.css" rel="stylesheet">
+    <link href="../../assets/css/app.css" rel="stylesheet">
+    <link href="../../assets/css/responsive.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <div id="sidebar-area"></div>
+    <div id="topbar-area"></div>
+    <div class="main-area">
+        <div class="page-wrapper">
+            <header class="page-header">
+                <div class="container-fluid">
+                    <div class="row align-items-center">
+                        <div class="col-12 col-md-7">
+                            <div id="page-header-area" data-title="Employee Salary Assignment" data-subtitle="Assign salary structures and preserve employee assignment history" data-breadcrumb="Home,Payroll,Salary Assignment"></div>
+                        </div>
+                        <div class="col-12 col-md-5 text-md-end mt-3 mt-md-0 d-flex flex-wrap justify-content-md-end align-items-center gap-2">
+                            <span class="badge bg-secondary" id="sample-data-badge">Sample data</span>
+                            <button type="button" class="btn btn-primary" id="btn-add-assignment">
+                                <i class="bi bi-plus-lg me-1"></i> Add Assignment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="page-content">
+                <div class="container-fluid">
+                    <div id="feedback-alert" class="alert d-none alert-dismissible fade show" role="alert">
+                        <span id="feedback-message"></span>
+                        <button type="button" class="btn-close" id="btn-close-feedback" aria-label="Close"></button>
+                    </div>
+
+                    <section class="filter-section card mb-4">
+                        <div class="card-body">
+                            <form id="filter-form" class="row g-3 align-items-end">
+                                <div class="col-12 col-md-3">
+                                    <label for="filter-client" class="form-label fw-medium">Client</label>
+                                    <select class="form-select" id="filter-client" aria-label="Filter by client">
+                                        <option value="">All Clients</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <label for="filter-structure" class="form-label fw-medium">Salary Structure</label>
+                                    <select class="form-select" id="filter-structure" aria-label="Filter by salary structure">
+                                        <option value="">All Salary Structures</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <label for="filter-status" class="form-label fw-medium">Status</label>
+                                    <select class="form-select" id="filter-status" aria-label="Filter by status">
+                                        <option value="">All Statuses</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-3 d-flex gap-2">
+                                    <button type="button" class="btn btn-outline-secondary w-100" id="btn-clear-filters">
+                                        <i class="bi bi-x-circle me-1"></i> Clear
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+
+                    <section class="table-section card">
+                        <div class="card-header d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2">
+                            <h5 class="mb-0">Salary Assignments</h5>
+                            <small class="text-muted">Sample data stored in memory only (current &amp; historical records)</small>
+                        </div>
+                        <div class="card-body p-0">
+                            <div id="loading-state" class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-2 mb-0 text-muted">Loading salary assignments...</p>
+                            </div>
+
+                            <div id="error-state" class="text-center py-5 d-none">
+                                <i class="bi bi-exclamation-triangle text-danger" style="font-size: 3rem;"></i>
+                                <h4 class="mt-3">Unable to Load Data</h4>
+                                <p class="text-muted" id="error-message">An error occurred while loading salary assignments.</p>
+                                <button type="button" class="btn btn-primary mt-2" id="btn-retry">
+                                    <i class="bi bi-arrow-clockwise me-1"></i> Retry
+                                </button>
+                            </div>
+
+                            <div id="empty-state" class="text-center py-5 d-none">
+                                <i class="bi bi-inbox text-muted" style="font-size: 3rem;"></i>
+                                <h4 class="mt-3">No Salary Assignments Found</h4>
+                                <p class="text-muted mb-0">No records match the selected filters, or no assignments exist yet.</p>
+                            </div>
+
+                            <div id="table-container" class="d-none">
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-striped mb-0" id="assignments-table" role="grid">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th scope="col">Employee</th>
+                                                <th scope="col">Client</th>
+                                                <th scope="col">Salary Structure</th>
+                                                <th scope="col">Effective From</th>
+                                                <th scope="col">Effective To</th>
+                                                <th scope="col">Status</th>
+                                                <th scope="col" class="text-end">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="assignments-body">
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center flex-wrap gap-2 p-3">
+                                    <div class="text-muted small" id="record-count">Showing 0 records</div>
+                                    <div class="text-muted small">Historical records are retained when adding a new assignment.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add / Edit Assignment Modal -->
+    <div class="modal fade" id="assignment-modal" tabindex="-1" aria-labelledby="assignment-modal-label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <form id="assignment-form" novalidate>
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="assignment-modal-label">Add Salary Assignment</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="form-error-alert" class="alert alert-danger d-none" role="alert"></div>
+                        <div id="history-info-note" class="alert alert-info small d-none" role="note">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Adding a new assignment will keep the employee's previous assignment as a <strong>Historical</strong> record and set its Effective To date to the day before the new Effective From date.
+                        </div>
+                        <div id="historical-edit-note" class="alert alert-warning small d-none" role="note">
+                            <i class="bi bi-clock-history me-1"></i>
+                            This is a <strong>Historical</strong> assignment record. Core employee and structure details are preserved for history integrity.
+                        </div>
+
+                        <input type="hidden" id="assignment-id">
+
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label for="field-employee" class="form-label fw-medium">Employee <span class="text-danger">*</span></label>
+                                <select class="form-select" id="field-employee" required>
+                                    <option value="">Select Employee</option>
+                                </select>
+                                <div class="invalid-feedback">Please select an employee.</div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="field-client" class="form-label fw-medium">Client <span class="text-danger">*</span></label>
+                                <select class="form-select" id="field-client" required>
+                                    <option value="">Select Client</option>
+                                </select>
+                                <div class="invalid-feedback">Please select a client.</div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="field-structure" class="form-label fw-medium">Salary Structure <span class="text-danger">*</span></label>
+                                <select class="form-select" id="field-structure" required>
+                                    <option value="">Select Salary Structure</option>
+                                </select>
+                                <div class="invalid-feedback">Please select a salary structure.</div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="field-status" class="form-label fw-medium">Status <span class="text-danger">*</span></label>
+                                <select class="form-select" id="field-status" required>
+                                    <option value="">Select Status</option>
+                                </select>
+                                <div class="invalid-feedback">Please select a status.</div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="field-effective-from" class="form-label fw-medium">Effective From <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="field-effective-from" required>
+                                <div class="invalid-feedback" id="error-effective-from">Please enter a valid Effective From date.</div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="field-effective-to" class="form-label fw-medium">Effective To <span class="text-muted small">(Optional)</span></label>
+                                <input type="date" class="form-control" id="field-effective-to">
+                                <div class="invalid-feedback" id="error-effective-to">Effective To cannot be earlier than Effective From.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="btn-save-assignment">
+                            <i class="bi bi-check-lg me-1"></i> Save Assignment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../services/payroll-service.js"></script>
+    <script src="salary-assignment.js"></script>
+    <script src="../../assets/js/component-loader.js"></script>
+</body>
+</html>

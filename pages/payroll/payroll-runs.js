@@ -252,7 +252,7 @@ const PayrollRunsPage = (function () {
     }
 
     async function openViewModal(runId) {
-        window.location.href = `payslip.html?runId=${runId}`;
+        window.location.href = `payroll-run-review.html?runId=${runId}`;
     }
 
     function formatPeriod(period) {
