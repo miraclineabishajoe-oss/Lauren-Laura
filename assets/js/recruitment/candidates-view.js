@@ -253,9 +253,18 @@ export function createCandidatesView({
 
     const applyStageBtn = document.getElementById('btnApplyDetailStage');
     const detailStageSelect = document.getElementById('detailStageSelect');
-    applyStageBtn.addEventListener('click', () => {
+    applyStageBtn.addEventListener('click', async () => {
       try {
-        const updated = updateApplicationStatus(candidate.id, detailStageSelect.value);
+        const selectedStatus = detailStageSelect.value;
+        let joiningDate = '';
+        if (selectedStatus === 'Hired') {
+          joiningDate = window.prompt('Joining date (YYYY-MM-DD):');
+          if (joiningDate === null || !/^\d{4}-\d{2}-\d{2}$/.test(joiningDate.trim())) {
+            return;
+          }
+          joiningDate = joiningDate.trim();
+        }
+        const updated = await updateApplicationStatus(candidate.id, selectedStatus, '', joiningDate);
         onDataChanged();
         openDetailModal(updated.id);
         showAlert(`${updated.fullName} moved to ${updated.status}.`, 'success');
@@ -325,12 +334,21 @@ export function createCandidatesView({
       }
     });
 
-    tableBody.addEventListener('change', (event) => {
+    tableBody.addEventListener('change', async (event) => {
       const stageSelect = event.target.closest('.js-candidate-stage-select');
       if (!stageSelect) return;
 
       try {
-        const updated = updateApplicationStatus(stageSelect.dataset.candidateId, stageSelect.value);
+        const selectedStatus = stageSelect.value;
+        let joiningDate = '';
+        if (selectedStatus === 'Hired') {
+          joiningDate = window.prompt('Joining date (YYYY-MM-DD):');
+          if (joiningDate === null || !/^\d{4}-\d{2}-\d{2}$/.test(joiningDate.trim())) {
+            return;
+          }
+          joiningDate = joiningDate.trim();
+        }
+        const updated = await updateApplicationStatus(stageSelect.dataset.candidateId, selectedStatus, '', joiningDate);
         onDataChanged();
         showAlert(`${updated.fullName} updated to "${updated.status}".`, 'success');
       } catch (error) {

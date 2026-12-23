@@ -7,6 +7,7 @@
  */
 
 const MOCK_DATA_URL = 'data/employees-mock.json';
+const RECRUITMENT_MOCK_URL = 'data/recruitment-mock.json';
 
 const state = {
   initialized: false,
@@ -167,6 +168,28 @@ export async function initEmployeesData() {
     ? [...data.documentStatuses]
     : ['Pending', 'Submitted', 'Verified'];
   state.employees = Array.isArray(data.employees) ? clone(data.employees) : [];
+
+  // Load persisted converted employees from localStorage and merge with mock employees
+  try {
+    const stored = localStorage.getItem('hrms_converted_employees');
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed)) {
+        const existingCandidateIds = new Set(
+          state.employees.filter((emp) => emp.candidateId).map((emp) => emp.candidateId)
+        );
+        for (const emp of parsed) {
+          if (emp.candidateId && !existingCandidateIds.has(emp.candidateId)) {
+            state.employees.push(clone(emp));
+            existingCandidateIds.add(emp.candidateId);
+          }
+        }
+      }
+    }
+  } catch (e) {
+    // Ignore localStorage errors (private mode, quota exceeded, etc.)
+  }
+
   state.initialized = true;
 
   return {
@@ -372,10 +395,109 @@ export function saveEmployee(payload) {
     status,
     onboardingTasks: buildDefaultOnboardingTasks(joiningDate),
     documents: buildDefaultDocuments(joiningDate),
+    candidateId: payload.candidateId || null,
   };
 
   state.employees.unshift(newEmployee);
   return getEmployeeById(newEmployee.id);
+}
+
+export async function convertCandidateToEmployee(candidateId, joiningDate) {
+  await initEmployeesData();
+  ensureInitialized();
+  if (!joiningDate || !/^\d{4}-\d{2}-\d{2}$/.test(String(joiningDate))) {
+    throw new Error('A valid joining date (YYYY-MM-DD) is required for conversion.');
+  }
+
+  const response = await fetch(RECRUITMENT_MOCK_URL, { cache: 'no-store' });
+  if (!response.ok) {
+    throw new Error(`Unable to load recruitment mock data (${response.status} ${response.statusText}).`);
+  }
+  const recruitmentData = await response.json();
+  const candidate = (recruitmentData.candidates || []).find((item) => item.id === candidateId);
+  if (!candidate) {
+    throw new Error(`Candidate record not found: ${candidateId}`);
+  }
+
+  if (state.employees.some((emp) => emp.candidateId === candidateId)) {
+    throw new Error(`Candidate ${candidateId} has already been converted to an employee.`);
+  }
+
+  const existingEmail = state.employees.find(
+    (emp) => normalizeText(emp.workEmail) === normalizeText(candidate.email)
+  );
+  if (existingEmail && !existingEmail.candidateId) {
+    throw new Error(
+      `Conversion conflict: employee ${existingEmail.employeeCode} already uses work email ${candidate.email} without a candidate link.`
+    );
+  }
+
+  const job = (recruitmentData.jobOpenings || []).find((item) => item.id === candidate.jobOpeningId);
+  if (!job) {
+    throw new Error(`Job opening not found for candidate ${candidateId}.`);
+  }
+
+  const department = state.departments.find((dept) => dept.name === job.department);
+  if (!department) {
+    throw new Error(`Department "${job.department}" not found for candidate ${candidateId}.`);
+  }
+
+  const designation = state.designations.find((desig) => desig.title === job.title);
+  if (!designation) {
+    throw new Error(`Designation "${job.title}" not found for candidate ${candidateId}.`);
+  }
+
+  if (!state.employmentTypes.includes(job.employmentType)) {
+    throw new Error(`Invalid employment type "${job.employmentType}" for candidate ${candidateId}.`);
+  }
+
+  const digits = String(candidate.phone || '').replace(/\D/g, '');
+  let phone = digits;
+  if (phone.startsWith('91') && phone.length > 10) {
+    phone = phone.slice(2);
+  }
+  if (!/^\d{10}$/.test(phone)) {
+    throw new Error(`Candidate phone ${candidate.phone} is not a valid 10-digit number.`);
+  }
+
+  const payload = {
+    fullName: candidate.fullName,
+    workEmail: candidate.email,
+    personalEmail: '',
+    phone,
+    dateOfBirth: '',
+    address: candidate.location || '',
+    emergencyContactName: '',
+    emergencyContactPhone: '',
+    departmentId: department.id,
+    designationId: designation.id,
+    clientName: job.clientName || 'Lauren & Laura Internal',
+    reportingManager: '',
+    workLocation: job.location,
+    joiningDate,
+    employmentType: job.employmentType,
+    status: 'Onboarding',
+    candidateId: candidate.id,
+    onboardingTasks: [],
+    documents: [],
+  };
+
+  const created = saveEmployee(payload);
+
+  // Persist converted employee to localStorage for cross-page availability
+  try {
+    const stored = localStorage.getItem('hrms_converted_employees');
+    const parsed = stored ? JSON.parse(stored) : [];
+    if (!Array.isArray(parsed)) throw new Error('invalid storage');
+    if (!parsed.some((emp) => emp.candidateId === candidateId)) {
+      parsed.push(clone(created));
+      localStorage.setItem('hrms_converted_employees', JSON.stringify(parsed));
+    }
+  } catch (e) {
+    // Ignore localStorage errors (private mode, quota exceeded, etc.)
+  }
+
+  return created;
 }
 
 export function updateOnboardingTaskStatus(employeeId, taskId, newStatus) {

@@ -8,6 +8,8 @@
 
 const MOCK_DATA_URL = 'data/recruitment-mock.json';
 
+import { convertCandidateToEmployee } from './employees-module-service.js';
+
 const state = {
   initialized: false,
   pipelineStages: [],
@@ -300,7 +302,7 @@ export function saveCandidate(payload) {
   return enrichCandidate(newCandidate);
 }
 
-export function updateApplicationStatus(candidateId, newStatus, note = '') {
+export async function updateApplicationStatus(candidateId, newStatus, note = '', joiningDate) {
   ensureInitialized();
   if (!state.pipelineStages.includes(newStatus)) {
     throw new Error(`Invalid pipeline stage: ${newStatus}`);
@@ -312,6 +314,11 @@ export function updateApplicationStatus(candidateId, newStatus, note = '') {
   }
 
   const current = state.candidates[index];
+
+  if (newStatus === 'Hired') {
+    await convertCandidateToEmployee(candidateId, joiningDate);
+  }
+
   state.candidates[index] = {
     ...current,
     status: newStatus,

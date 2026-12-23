@@ -1,0 +1,21 @@
+{
+  "referenceDate": "2026-12-18",
+  "statuses": [
+    "Present",
+    "Absent",
+    "Late",
+    "Half Day",
+    "On Leave"
+  ],
+  "records": [
+    { "id": "leave-001", "employeeCode": "EMP-2026-001", "leaveFrom": "2026-12-20", "leaveTo": "2027-01-04", "type": "Casual", "status": "Approved", "notes": "Approved casual leave" },
+    { "id": "leave-002", "employeeCode": "EMP-2026-002", "leaveFrom": "2026-12-21", "leaveTo": "2026-12-28", "type": "Sick", "status": "Approved", "notes": "Sick day" },
+    { "id": "leave-003", "employeeCode": "EMP-2026-003", "leaveFrom": "2026-12-22", "leaveTo": "2026-12-25", "type": "Maternity", "status": "Pending", "notes": "" }
+  ],
+  "employees": [
+    { "id": "emp-001", "employeeCode": "EMP-2026-001", "fullName": "Vikramaditya Rao", "workEmail": "deepak.chawla@laurenlaura.test", "personalEmail": "deepak.chawla@example.test", "phone": "9800020108", "dateOfBirth": "1999-01-30", "address": "12 T. Nagar North Usman Road, Chennai, TN 600017", "emergencyContactName": "Ritu Chawla", "emergencyContactPhone": "9800030108", "departmentId": "dept-qa", "departmentName": "Quality Assurance", "designationId": "desig-qae", "designationTitle": "QA Automation Engineer", "clientName": "Lauren & Laura Internal", "reportingManager": "Priya Natarajan", "workLocation": "Chennai (On-site)", "joiningDate": "2026-08-18", "employmentType": "Intern", "status": "Inactive", "onboardingTasks": [], "documents": [] }
+  ],
+  "departments": [
+    { "id": "dept-hr", "code": "DEPT-HR", "name": "Human Resources" }
+  ]
+}

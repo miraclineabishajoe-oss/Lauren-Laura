@@ -6,7 +6,6 @@
   <title>Departments &amp; Designations Prototype | Lauren &amp; Laura HR Solutions</title>
 
   <!-- Shared repository CSS placeholders (untouched, ready for future integration) -->
-  <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
   <link rel="stylesheet" href="assets/css/variables.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
 
@@ -19,23 +18,29 @@
 
   <!-- Isolated Member 3 Departments & Designations stylesheet -->
   <link rel="stylesheet" href="assets/css/org-structure.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body>
-  <!--
-    Isolated Module Container:
-    When integrating into the shared shell (components/app-shell.html),
-    mount #org-structure-module-root inside the shared content region.
-  -->
-  <main id="org-structure-module-root" class="org-structure-module container-fluid py-4 px-lg-4">
+
+  <!-- Empty box: the sidebar will appear here -->
+  <div id="sidebar-area"></div>
+
+  <div class="main-area">
+    <!-- Empty box: the topbar will appear here -->
+    <div id="topbar-area"></div>
+
+    <main class="content-area">
+      <div id="page-header-area"
+     data-title="Departments & Designations"
+     data-subtitle="Manage organizational departments and designations"
+     data-breadcrumb="Home,Departments & Designations"></div>
+
+      <div id="org-structure-module-root" class="org-structure-module container-fluid py-4 px-lg-4">
     <!-- Module Header -->
     <section class="org-header-card p-4 mb-4">
       <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
         <div>
-          <div class="org-eyebrow mb-1">Lauren &amp; Laura HR Solutions · Member 3 Prototype</div>
           <h1 class="h3 fw-bold mb-1">Departments &amp; Designations</h1>
-          <p class="text-secondary mb-0 small">
-            Isolated frontend prototype for Department Management, Designation Hierarchy, and Headcount Overview.
-          </p>
         </div>
         <div class="d-flex flex-wrap gap-2">
           <button type="button" id="btnNewDesignation" class="btn btn-outline-primary">
@@ -363,13 +368,16 @@
         </form>
       </div>
     </div>
+  </div>
   </main>
+  </div>
 
   <!-- TEMPORARY CDN: Remove once local Bootstrap JS bundle is added to assets/js/ -->
   <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     crossorigin="anonymous"
   ></script>
+  <script src="assets/js/component-loader.js"></script>
 
   <!-- Isolated Member 3 Departments & Designations Entry Module -->
   <script type="module" src="assets/js/org-structure/org-structure-app.js"></script>
