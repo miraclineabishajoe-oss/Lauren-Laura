@@ -1,0 +1,135 @@
+/*
+ * Isolated Interview Management Module Stylesheet
+ * Scoped strictly under .interview-module so it never collides with global styles.
+ */
+
+.interview-module {
+  --iv-bg: var(--bg-page, #f8fafc);
+  --iv-surface: var(--bg-surface, #ffffff);
+  --iv-surface-muted: var(--bg-muted, #f1f5f9);
+  --iv-border: var(--border-color, #e2e8f0);
+  --iv-text: var(--text-primary, #0f172a);
+  --iv-text-muted: var(--text-secondary, #64748b);
+  --iv-primary: var(--color-primary, #1d4ed8);
+  --iv-radius: var(--border-radius-md, 0.75rem);
+
+  color: var(--iv-text);
+  background-color: var(--iv-bg);
+  min-height: 100vh;
+}
+
+.interview-module .interview-header-card,
+.interview-module .interview-panel-card {
+  background-color: var(--iv-surface);
+  border: 1px solid var(--iv-border);
+  border-radius: var(--iv-radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.interview-module .interview-kpi-card {
+  background-color: var(--iv-surface);
+  border: 1px solid var(--iv-border);
+  border-radius: var(--iv-radius);
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.interview-module .interview-kpi-value {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--iv-text);
+}
+
+.interview-module .interview-kpi-label {
+  font-size: 0.8125rem;
+  color: var(--iv-text-muted);
+}
+
+.interview-module .interview-tabs .nav-link {
+  color: var(--iv-text-muted);
+  font-weight: 600;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.75rem 1.125rem;
+}
+
+.interview-module .interview-tabs .nav-link:hover {
+  color: var(--iv-text);
+}
+
+.interview-module .interview-tabs .nav-link.active {
+  color: var(--iv-primary);
+  background-color: transparent;
+  border-bottom-color: var(--iv-primary);
+}
+
+.interview-module .interview-table th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--iv-text-muted);
+  background-color: var(--iv-surface-muted);
+  border-bottom: 1px solid var(--iv-border);
+  white-space: nowrap;
+}
+
+.interview-module .interview-table td {
+  vertical-align: middle;
+  border-color: var(--iv-border);
+}
+
+.interview-module .interview-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25em 0.6em;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.interview-module .interview-badge--scheduled {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.interview-module .interview-badge--in-progress {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.interview-module .interview-badge--completed {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.interview-module .interview-badge--cancelled {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.interview-module .interview-badge--no-show {
+  background-color: #e2e8f0;
+  color: #64748b;
+}
+
+.interview-module .interview-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.interview-module .interview-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--iv-border);
+}
+
+.interview-module .feedback-form {
+  background-color: var(--iv-surface);
+  border: 1px solid var(--iv-border);
+  border-radius: var(--iv-radius);
+  padding: 1.5rem;
+  margin-top: 1rem;
+}

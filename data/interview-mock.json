@@ -1,0 +1,157 @@
+{
+  "interviewStatuses": [
+    "Scheduled",
+    "In Progress",
+    "Completed",
+    "Cancelled",
+    "No Show"
+  ],
+  "feedbackRatings": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "interviewTypes": [
+    "Screening",
+    "Technical",
+    "Behavioral",
+    "Panel",
+    "Final"
+  ],
+  "interviewers": [
+    {
+      "id": "int-001",
+      "employeeCode": "EMP-2026-002",
+      "fullName": "Priya Natarajan",
+      "department": "Human Resources",
+      "designation": "HR Manager",
+      "email": "priya.natarajan@example.test"
+    },
+    {
+      "id": "int-002",
+      "employeeCode": "EMP-2026-003",
+      "fullName": "Rohan Deshmukh",
+      "department": "Engineering",
+      "designation": "Senior Frontend Developer",
+      "email": "rohan.deshmukh@example.test"
+    },
+    {
+      "id": "int-003",
+      "employeeCode": "EMP-2026-004",
+      "fullName": "Kaviya Srinivasan",
+      "department": "Recruitment",
+      "designation": "Talent Acquisition Lead",
+      "email": "kaviya.srinivasan@example.test"
+    },
+    {
+      "id": "int-004",
+      "employeeCode": "EMP-2026-005",
+      "fullName": "Arjun Patel",
+      "department": "Engineering",
+      "designation": "QA Automation Engineer",
+      "email": "arjun.patel@example.test"
+    },
+    {
+      "id": "int-005",
+      "employeeCode": "EMP-2026-006",
+      "fullName": "Meera Krishnan",
+      "department": "Client Delivery",
+      "designation": "Client Success Manager",
+      "email": "meera.krishnan@example.test"
+    }
+  ],
+  "interviews": [
+    {
+      "id": "int-201",
+      "candidateId": "cand-201",
+      "candidateCode": "CAN-2026-001",
+      "candidateName": "Aarav Menon",
+      "jobOpeningId": "job-101",
+      "jobTitle": "Senior Frontend Developer",
+      "interviewType": "Technical",
+      "interviewerId": "int-002",
+      "interviewerName": "Rohan Deshmukh",
+      "scheduledDateTime": "2026-12-15T10:00:00",
+      "durationMinutes": 60,
+      "location": "Conference Room A - Bengaluru (Hybrid)",
+      "status": "Completed",
+      "feedbackRating": 4,
+      "feedbackComments": "Strong frontend fundamentals, good grasp of vanilla JavaScript and Bootstrap. Recommend proceeding to behavioral round.",
+      "createdDate": "2026-12-10"
+    },
+    {
+      "id": "int-202",
+      "candidateId": "cand-206",
+      "candidateCode": "CAN-2026-006",
+      "candidateName": "Sneha Nair",
+      "jobOpeningId": "job-103",
+      "jobTitle": "Talent Acquisition Coordinator",
+      "interviewType": "Screening",
+      "interviewerId": "int-003",
+      "interviewerName": "Kaviya Srinivasan",
+      "scheduledDateTime": "2026-12-16T14:30:00",
+      "durationMinutes": 45,
+      "location": "Video Call - Hyderabad (Remote)",
+      "status": "Scheduled",
+      "feedbackRating": null,
+      "feedbackComments": null,
+      "createdDate": "2026-12-12"
+    },
+    {
+      "id": "int-203",
+      "candidateId": "cand-210",
+      "candidateCode": "CAN-2026-010",
+      "candidateName": "Ananya Chatterjee",
+      "jobOpeningId": "job-102",
+      "jobTitle": "HR Operations Specialist",
+      "interviewType": "Behavioral",
+      "interviewerId": "int-001",
+      "interviewerName": "Priya Natarajan",
+      "scheduledDateTime": "2026-12-17T11:00:00",
+      "durationMinutes": 45,
+      "location": "Conference Room B - Chennai (On-site)",
+      "status": "Scheduled",
+      "feedbackRating": null,
+      "feedbackComments": null,
+      "createdDate": "2026-12-13"
+    },
+    {
+      "id": "int-204",
+      "candidateId": "cand-205",
+      "candidateCode": "CAN-2026-005",
+      "candidateName": "Vikramaditya Rao",
+      "jobOpeningId": "job-105",
+      "jobTitle": "QA Automation Engineer",
+      "interviewType": "Panel",
+      "interviewerId": "int-004",
+      "interviewerName": "Arjun Patel",
+      "scheduledDateTime": "2026-12-08T09:30:00",
+      "durationMinutes": 90,
+      "location": "Conference Room C - Bengaluru (Hybrid)",
+      "status": "Completed",
+      "feedbackRating": 5,
+      "feedbackComments": "Excellent test automation experience. Strong Selenium and API testing background. Hire.",
+      "createdDate": "2026-12-05"
+    },
+    {
+      "id": "int-205",
+      "candidateId": "cand-209",
+      "candidateCode": "CAN-2026-009",
+      "candidateName": "Farhan Sheikh",
+      "jobOpeningId": "job-103",
+      "jobTitle": "Talent Acquisition Coordinator",
+      "interviewType": "Screening",
+      "interviewerId": "int-003",
+      "interviewerName": "Kaviya Srinivasan",
+      "scheduledDateTime": "2026-12-18T16:00:00",
+      "durationMinutes": 30,
+      "location": "Video Call - Hyderabad (Remote)",
+      "status": "Cancelled",
+      "feedbackRating": null,
+      "feedbackComments": null,
+      "createdDate": "2026-12-14"
+    }
+  ]
+}

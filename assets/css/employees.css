@@ -1,0 +1,202 @@
+/*
+ * Isolated Employee Management Module Stylesheet
+ * Scoped strictly under .employees-module so it never collides with global styles.
+ * Uses CSS variables with safe fallbacks so shared tokens from variables.css apply automatically.
+ */
+
+.employees-module {
+  --emp-bg: var(--bg-page, #f8fafc);
+  --emp-surface: var(--bg-surface, #ffffff);
+  --emp-surface-muted: var(--bg-muted, #f1f5f9);
+  --emp-border: var(--border-color, #e2e8f0);
+  --emp-text: var(--text-primary, #0f172a);
+  --emp-text-muted: var(--text-secondary, #64748b);
+  --emp-primary: var(--color-primary, #1d4ed8);
+  --emp-radius: var(--border-radius-md, 0.75rem);
+
+  color: var(--emp-text);
+  background-color: var(--emp-bg);
+  min-height: 100vh;
+}
+
+.employees-module .emp-header-card,
+.employees-module .emp-kpi-card,
+.employees-module .emp-panel-card,
+.employees-module .emp-subcard {
+  background-color: var(--emp-surface);
+  border: 1px solid var(--emp-border);
+  border-radius: var(--emp-radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.employees-module .emp-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--emp-primary);
+}
+
+.employees-module .emp-kpi-value {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--emp-text);
+}
+
+.employees-module .emp-kpi-label {
+  font-size: 0.8125rem;
+  color: var(--emp-text-muted);
+}
+
+.employees-module .emp-tabs .nav-link {
+  color: var(--emp-text-muted);
+  font-weight: 600;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.75rem 1.125rem;
+}
+
+.employees-module .emp-tabs .nav-link:hover {
+  color: var(--emp-text);
+}
+
+.employees-module .emp-tabs .nav-link.active {
+  color: var(--emp-primary);
+  background-color: transparent;
+  border-bottom-color: var(--emp-primary);
+}
+
+.employees-module .emp-table th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--emp-text-muted);
+  background-color: var(--emp-surface-muted);
+  border-bottom: 1px solid var(--emp-border);
+  white-space: nowrap;
+}
+
+.employees-module .emp-table td {
+  vertical-align: middle;
+  border-color: var(--emp-border);
+}
+
+.employees-module .emp-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.employees-module .emp-avatar--lg {
+  width: 54px;
+  height: 54px;
+  font-size: 1.05rem;
+}
+
+.employees-module .emp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28em 0.65em;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.employees-module .emp-badge--active,
+.employees-module .emp-badge--completed,
+.employees-module .emp-badge--verified {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.employees-module .emp-badge--onboarding,
+.employees-module .emp-badge--submitted {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+.employees-module .emp-badge--on-probation,
+.employees-module .emp-badge--pending {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.employees-module .emp-badge--on-notice {
+  background-color: #ede9fe;
+  color: #6d28d9;
+}
+
+.employees-module .emp-badge--inactive {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.employees-module .emp-progress {
+  height: 0.5rem;
+  background-color: var(--emp-surface-muted);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.employees-module .emp-progress-bar {
+  background-color: var(--emp-primary);
+  transition: width 0.25s ease;
+}
+
+.employees-module .emp-profile-selector {
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.employees-module .emp-selector-item {
+  border: 1px solid var(--emp-border);
+  border-radius: 0.625rem;
+  padding: 0.75rem;
+  background-color: var(--emp-surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.employees-module .emp-selector-item:hover {
+  background-color: var(--emp-surface-muted);
+}
+
+.employees-module .emp-selector-item.is-selected {
+  border-color: var(--emp-primary);
+  background-color: #eff6ff;
+}
+
+.employees-module .emp-task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--emp-border);
+  border-radius: 0.5rem;
+  background-color: var(--emp-surface);
+}
+
+.employees-module .emp-task-row.is-completed .emp-task-title {
+  text-decoration: line-through;
+  color: var(--emp-text-muted);
+}
+
+.employees-module .emp-empty-state {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--emp-text-muted);
+}

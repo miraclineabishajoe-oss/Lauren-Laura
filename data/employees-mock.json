@@ -1,0 +1,303 @@
+{
+  "departments": [
+    { "id": "dept-eng", "code": "DEPT-ENG", "name": "Engineering" },
+    { "id": "dept-hr", "code": "DEPT-HR", "name": "Human Resources" },
+    { "id": "dept-rec", "code": "DEPT-REC", "name": "Recruitment" },
+    { "id": "dept-cd", "code": "DEPT-CD", "name": "Client Delivery" },
+    { "id": "dept-qa", "code": "DEPT-QA", "name": "Quality Assurance" },
+    { "id": "dept-cr", "code": "DEPT-CR", "name": "Client Relations" }
+  ],
+  "designations": [
+    { "id": "desig-sfe", "title": "Senior Frontend Developer", "departmentId": "dept-eng" },
+    { "id": "desig-em", "title": "Engineering Manager", "departmentId": "dept-eng" },
+    { "id": "desig-hro", "title": "HR Operations Specialist", "departmentId": "dept-hr" },
+    { "id": "desig-hrl", "title": "People Operations Lead", "departmentId": "dept-hr" },
+    { "id": "desig-tac", "title": "Talent Acquisition Coordinator", "departmentId": "dept-rec" },
+    { "id": "desig-pia", "title": "Payroll Implementation Analyst", "departmentId": "dept-cd" },
+    { "id": "desig-qae", "title": "QA Automation Engineer", "departmentId": "dept-qa" },
+    { "id": "desig-csa", "title": "Client Success Associate", "departmentId": "dept-cr" }
+  ],
+  "employmentStatuses": [
+    "Active",
+    "Onboarding",
+    "On Probation",
+    "On Notice",
+    "Inactive"
+  ],
+  "employmentTypes": [
+    "Full-time",
+    "Part-time",
+    "Contract",
+    "Intern"
+  ],
+  "onboardingTaskStatuses": [
+    "Pending",
+    "Completed"
+  ],
+  "documentStatuses": [
+    "Pending",
+    "Submitted",
+    "Verified"
+  ],
+  "employees": [
+    {
+      "id": "emp-101",
+      "employeeCode": "EMP-2026-001",
+      "fullName": "Vikramaditya Rao",
+      "workEmail": "vikram.rao@laurenlaura.test",
+      "personalEmail": "vikram.rao.personal@example.test",
+      "phone": "9800020101",
+      "dateOfBirth": "1996-04-14",
+      "address": "42 Indiranagar 2nd Stage, Bengaluru, KA 560038",
+      "emergencyContactName": "Suresh Rao",
+      "emergencyContactPhone": "9800030101",
+      "departmentId": "dept-qa",
+      "departmentName": "Quality Assurance",
+      "designationId": "desig-qae",
+      "designationTitle": "QA Automation Engineer",
+      "clientName": "Northstar Logistics",
+      "reportingManager": "Kavita Iyer",
+      "workLocation": "Bengaluru (Hybrid)",
+      "joiningDate": "2026-11-16",
+      "employmentType": "Contract",
+      "status": "Onboarding",
+      "onboardingTasks": [
+        { "id": "task-101-1", "title": "Sign employment agreement & NDA", "category": "HR", "dueDate": "2026-11-18", "status": "Completed" },
+        { "id": "task-101-2", "title": "Provision corporate email & Git access", "category": "IT", "dueDate": "2026-11-19", "status": "Completed" },
+        { "id": "task-101-3", "title": "Complete client security orientation", "category": "Orientation", "dueDate": "2026-11-25", "status": "Pending" },
+        { "id": "task-101-4", "title": "Submit verified experience letter", "category": "Documents", "dueDate": "2026-11-28", "status": "Pending" }
+      ],
+      "documents": [
+        { "id": "doc-101-1", "name": "Government Photo ID", "category": "Identity", "updatedDate": "2026-11-16", "status": "Verified" },
+        { "id": "doc-101-2", "name": "Signed Offer & Contract", "category": "Employment", "updatedDate": "2026-11-17", "status": "Verified" },
+        { "id": "doc-101-3", "name": "Prior Experience Certificate", "category": "Background", "updatedDate": "2026-11-20", "status": "Submitted" },
+        { "id": "doc-101-4", "name": "Address Proof", "category": "Identity", "updatedDate": "2026-11-16", "status": "Pending" }
+      ]
+    },
+    {
+      "id": "emp-102",
+      "employeeCode": "EMP-2026-002",
+      "fullName": "Kavita Iyer",
+      "workEmail": "kavita.iyer@laurenlaura.test",
+      "personalEmail": "kavita.iyer@example.test",
+      "phone": "9800020102",
+      "dateOfBirth": "1991-09-22",
+      "address": "18 Koramangala 4th Block, Bengaluru, KA 560034",
+      "emergencyContactName": "Raghav Iyer",
+      "emergencyContactPhone": "9800030102",
+      "departmentId": "dept-eng",
+      "departmentName": "Engineering",
+      "designationId": "desig-em",
+      "designationTitle": "Engineering Manager",
+      "clientName": "Northstar Logistics",
+      "reportingManager": "Lauren Fernandez",
+      "workLocation": "Bengaluru (Hybrid)",
+      "joiningDate": "2024-03-11",
+      "employmentType": "Full-time",
+      "status": "Active",
+      "onboardingTasks": [
+        { "id": "task-102-1", "title": "Sign employment agreement & NDA", "category": "HR", "dueDate": "2024-03-12", "status": "Completed" },
+        { "id": "task-102-2", "title": "Provision corporate laptop & VPN", "category": "IT", "dueDate": "2024-03-13", "status": "Completed" },
+        { "id": "task-102-3", "title": "Complete leadership policy briefing", "category": "Orientation", "dueDate": "2024-03-20", "status": "Completed" }
+      ],
+      "documents": [
+        { "id": "doc-102-1", "name": "Government Photo ID", "category": "Identity", "updatedDate": "2024-03-11", "status": "Verified" },
+        { "id": "doc-102-2", "name": "Signed Employment Letter", "category": "Employment", "updatedDate": "2024-03-11", "status": "Verified" },
+        { "id": "doc-102-3", "name": "Degree Certificate", "category": "Education", "updatedDate": "2024-03-14", "status": "Verified" }
+      ]
+    },
+    {
+      "id": "emp-103",
+      "employeeCode": "EMP-2026-003",
+      "fullName": "Priya Natarajan",
+      "workEmail": "priya.natarajan@laurenlaura.test",
+      "personalEmail": "priya.n@example.test",
+      "phone": "9800020103",
+      "dateOfBirth": "1994-12-03",
+      "address": "7 Besant Nagar 3rd Avenue, Chennai, TN 600090",
+      "emergencyContactName": "Meenakshi Natarajan",
+      "emergencyContactPhone": "9800030103",
+      "departmentId": "dept-hr",
+      "departmentName": "Human Resources",
+      "designationId": "desig-hrl",
+      "designationTitle": "People Operations Lead",
+      "clientName": "Lauren & Laura Internal",
+      "reportingManager": "Laura Bennett",
+      "workLocation": "Chennai (On-site)",
+      "joiningDate": "2025-01-20",
+      "employmentType": "Full-time",
+      "status": "Active",
+      "onboardingTasks": [
+        { "id": "task-103-1", "title": "Sign employment agreement & NDA", "category": "HR", "dueDate": "2025-01-21", "status": "Completed" },
+        { "id": "task-103-2", "title": "HRMS admin access provisioning", "category": "IT", "dueDate": "2025-01-22", "status": "Completed" },
+        { "id": "task-103-3", "title": "Multi-client compliance handbook sign-off", "category": "Orientation", "dueDate": "2025-01-28", "status": "Completed" }
+      ],
+      "documents": [
+        { "id": "doc-103-1", "name": "Government Photo ID", "category": "Identity", "updatedDate": "2025-01-20", "status": "Verified" },
+        { "id": "doc-103-2", "name": "Signed Employment Letter", "category": "Employment", "updatedDate": "2025-01-20", "status": "Verified" },
+        { "id": "doc-103-3", "name": "Postgraduate Certificate", "category": "Education", "updatedDate": "2025-01-24", "status": "Verified" }
+      ]
+    },
+    {
+      "id": "emp-104",
+      "employeeCode": "EMP-2026-004",
+      "fullName": "Siddharth Verma",
+      "workEmail": "siddharth.verma@laurenlaura.test",
+      "personalEmail": "sid.verma@example.test",
+      "phone": "9800020104",
+      "dateOfBirth": "1998-07-19",
+      "address": "104 Baner Road, Pune, MH 411045",
+      "emergencyContactName": "Anil Verma",
+      "emergencyContactPhone": "9800030104",
+      "departmentId": "dept-cd",
+      "departmentName": "Client Delivery",
+      "designationId": "desig-pia",
+      "designationTitle": "Payroll Implementation Analyst",
+      "clientName": "Crestview Manufacturing",
+      "reportingManager": "Priya Natarajan",
+      "workLocation": "Pune (Hybrid)",
+      "joiningDate": "2026-10-05",
+      "employmentType": "Full-time",
+      "status": "On Probation",
+      "onboardingTasks": [
+        { "id": "task-104-1", "title": "Sign employment agreement & NDA", "category": "HR", "dueDate": "2026-10-06", "status": "Completed" },
+        { "id": "task-104-2", "title": "Provision corporate workstation", "category": "IT", "dueDate": "2026-10-07", "status": "Completed" },
+        { "id": "task-104-3", "title": "Complete client delivery shadowing", "category": "Orientation", "dueDate": "2026-10-20", "status": "Completed" },
+        { "id": "task-104-4", "title": "90-day probation review check-in", "category": "HR", "dueDate": "2027-01-03", "status": "Pending" }
+      ],
+      "documents": [
+        { "id": "doc-104-1", "name": "Government Photo ID", "category": "Identity", "updatedDate": "2026-10-05", "status": "Verified" },
+        { "id": "doc-104-2", "name": "Signed Employment Letter", "category": "Employment", "updatedDate": "2026-10-05", "status": "Verified" },
+        { "id": "doc-104-3", "name": "Relieving Letter", "category": "Background", "updatedDate": "2026-10-12", "status": "Submitted" }
+      ]
+    },
+    {
+      "id": "emp-105",
+      "employeeCode": "EMP-2026-005",
+      "fullName": "Nandini Bose",
+      "workEmail": "nandini.bose@laurenlaura.test",
+      "personalEmail": "nandini.bose@example.test",
+      "phone": "9800020105",
+      "dateOfBirth": "1997-02-09",
+      "address": "29 Jubilee Hills Road No. 12, Hyderabad, TS 500033",
+      "emergencyContactName": "Subrata Bose",
+      "emergencyContactPhone": "9800030105",
+      "departmentId": "dept-rec",
+      "departmentName": "Recruitment",
+      "designationId": "desig-tac",
+      "designationTitle": "Talent Acquisition Coordinator",
+      "clientName": "Meridian Healthcare",
+      "reportingManager": "Priya Natarajan",
+      "workLocation": "Hyderabad (Remote)",
+      "joiningDate": "2026-12-01",
+      "employmentType": "Full-time",
+      "status": "Onboarding",
+      "onboardingTasks": [
+        { "id": "task-105-1", "title": "Sign employment agreement & NDA", "category": "HR", "dueDate": "2026-12-02", "status": "Completed" },
+        { "id": "task-105-2", "title": "Activate ATS & interview calendar access", "category": "IT", "dueDate": "2026-12-04", "status": "Pending" },
+        { "id": "task-105-3", "title": "Complete recruitment workflow walkthrough", "category": "Orientation", "dueDate": "2026-12-10", "status": "Pending" },
+        { "id": "task-105-4", "title": "Upload signed confidentiality form", "category": "Documents", "dueDate": "2026-12-12", "status": "Pending" }
+      ],
+      "documents": [
+        { "id": "doc-105-1", "name": "Government Photo ID", "category": "Identity", "updatedDate": "2026-12-01", "status": "Submitted" },
+        { "id": "doc-105-2", "name": "Signed Offer Letter", "category": "Employment", "updatedDate": "2026-12-01", "status": "Verified" },
+        { "id": "doc-105-3", "name": "Degree Certificate", "category": "Education", "updatedDate": "2026-12-01", "status": "Pending" },
+        { "id": "doc-105-4", "name": "Address Proof", "category": "Identity", "updatedDate": "2026-12-01", "status": "Pending" }
+      ]
+    },
+    {
+      "id": "emp-106",
+      "employeeCode": "EMP-2026-006",
+      "fullName": "Arjun Deshpande",
+      "workEmail": "arjun.deshpande@laurenlaura.test",
+      "personalEmail": "arjun.d@example.test",
+      "phone": "9800020106",
+      "dateOfBirth": "1995-06-28",
+      "address": "15 Powai Lake View, Mumbai, MH 400076",
+      "emergencyContactName": "Milind Deshpande",
+      "emergencyContactPhone": "9800030106",
+      "departmentId": "dept-cr",
+      "departmentName": "Client Relations",
+      "designationId": "desig-csa",
+      "designationTitle": "Client Success Associate",
+      "clientName": "Alder Retail Group",
+      "reportingManager": "Laura Bennett",
+      "workLocation": "Mumbai (On-site)",
+      "joiningDate": "2025-07-07",
+      "employmentType": "Full-time",
+      "status": "On Notice",
+      "onboardingTasks": [
+        { "id": "task-106-1", "title": "Sign employment agreement & NDA", "category": "HR", "dueDate": "2025-07-08", "status": "Completed" },
+        { "id": "task-106-2", "title": "Provision client CRM workspace", "category": "IT", "dueDate": "2025-07-09", "status": "Completed" },
+        { "id": "task-106-3", "title": "Complete SLA management training", "category": "Orientation", "dueDate": "2025-07-18", "status": "Completed" }
+      ],
+      "documents": [
+        { "id": "doc-106-1", "name": "Government Photo ID", "category": "Identity", "updatedDate": "2025-07-07", "status": "Verified" },
+        { "id": "doc-106-2", "name": "Signed Employment Letter", "category": "Employment", "updatedDate": "2025-07-07", "status": "Verified" },
+        { "id": "doc-106-3", "name": "Resignation Acknowledgment", "category": "Employment", "updatedDate": "2026-12-02", "status": "Submitted" }
+      ]
+    },
+    {
+      "id": "emp-107",
+      "employeeCode": "EMP-2026-007",
+      "fullName": "Tanvi Gokhale",
+      "workEmail": "tanvi.gokhale@laurenlaura.test",
+      "personalEmail": "tanvi.g@example.test",
+      "phone": "9800020107",
+      "dateOfBirth": "1993-11-12",
+      "address": "88 Malleswaram 8th Cross, Bengaluru, KA 560003",
+      "emergencyContactName": "Prakash Gokhale",
+      "emergencyContactPhone": "9800030107",
+      "departmentId": "dept-eng",
+      "departmentName": "Engineering",
+      "designationId": "desig-sfe",
+      "designationTitle": "Senior Frontend Developer",
+      "clientName": "Northstar Logistics",
+      "reportingManager": "Kavita Iyer",
+      "workLocation": "Bengaluru (Hybrid)",
+      "joiningDate": "2025-04-02",
+      "employmentType": "Full-time",
+      "status": "Active",
+      "onboardingTasks": [
+        { "id": "task-107-1", "title": "Sign employment agreement & NDA", "category": "HR", "dueDate": "2025-04-03", "status": "Completed" },
+        { "id": "task-107-2", "title": "Configure dev environment & repositories", "category": "IT", "dueDate": "2025-04-04", "status": "Completed" },
+        { "id": "task-107-3", "title": "Complete UI accessibility workshop", "category": "Orientation", "dueDate": "2025-04-12", "status": "Completed" }
+      ],
+      "documents": [
+        { "id": "doc-107-1", "name": "Government Photo ID", "category": "Identity", "updatedDate": "2025-04-02", "status": "Verified" },
+        { "id": "doc-107-2", "name": "Signed Employment Letter", "category": "Employment", "updatedDate": "2025-04-02", "status": "Verified" },
+        { "id": "doc-107-3", "name": "Degree Certificate", "category": "Education", "updatedDate": "2025-04-06", "status": "Verified" }
+      ]
+    },
+    {
+      "id": "emp-108",
+      "employeeCode": "EMP-2026-008",
+      "fullName": "Deepak Chawla",
+      "workEmail": "deepak.chawla@laurenlaura.test",
+      "personalEmail": "deepak.chawla@example.test",
+      "phone": "9800020108",
+      "dateOfBirth": "1999-01-30",
+      "address": "12 T. Nagar North Usman Road, Chennai, TN 600017",
+      "emergencyContactName": "Ritu Chawla",
+      "emergencyContactPhone": "9800030108",
+      "departmentId": "dept-hr",
+      "departmentName": "Human Resources",
+      "designationId": "desig-hro",
+      "designationTitle": "HR Operations Specialist",
+      "clientName": "Lauren & Laura Internal",
+      "reportingManager": "Priya Natarajan",
+      "workLocation": "Chennai (On-site)",
+      "joiningDate": "2026-08-18",
+      "employmentType": "Intern",
+      "status": "Inactive",
+      "onboardingTasks": [
+        { "id": "task-108-1", "title": "Sign internship agreement", "category": "HR", "dueDate": "2026-08-19", "status": "Completed" },
+        { "id": "task-108-2", "title": "Complete HRMS documentation orientation", "category": "Orientation", "dueDate": "2026-08-25", "status": "Completed" }
+      ],
+      "documents": [
+        { "id": "doc-108-1", "name": "Government Photo ID", "category": "Identity", "updatedDate": "2026-08-18", "status": "Verified" },
+        { "id": "doc-108-2", "name": "University Bonafide Letter", "category": "Education", "updatedDate": "2026-08-18", "status": "Verified" }
+      ]
+    }
+  ]
+}
