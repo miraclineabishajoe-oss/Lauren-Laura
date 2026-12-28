@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Management</title>
+
+  <!-- Shared repository CSS placeholders (untouched, ready for future integration) -->
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+
+  <!-- TEMPORARY CDN: Remove once assets/css/bootstrap.min.css and local JS bundle are populated -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+
+  <!-- Isolated Member 3 Interview stylesheet -->
+  <link rel="stylesheet" href="assets/css/interview.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <div id="sidebar-area"></div>
+  <div class="main-area">
+    <!-- Empty box: the topbar will appear here -->
+    <div id="topbar-area"></div>
+    <main class="content-area">
+      <div id="page-header-area"
+       data-title="Interview Management"
+       data-subtitle="Schedule interviews, capture interviewer feedback and ratings"
+       data-breadcrumb="Home,Recruitment,Interviews"></div>
+      <div id="interview-module-root" class="interview-module container-fluid py-4 px-lg-4">
+        <!-- Module Header -->
+        <section class="interview-header-card p-4 mb-4">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+              <h1 class="h3 fw-bold mb-1">Interview Management</h1>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" id="btnNewInterview" class="btn btn-primary">
+                Schedule Interview
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tabbed Workspace -->
+        <section class="interview-panel-card">
+          <div class="px-3 pt-2 border-bottom">
+            <ul class="nav nav-tabs interview-tabs" id="interviewTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link active"
+                  id="tab-dashboard"
+                  data-bs-toggle="tab"
+                  data-bs-target="#panel-dashboard"
+                  type="button"
+                  role="tab"
+                  aria-controls="panel-dashboard"
+                  aria-selected="true"
+                >
+                  Dashboard
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="tab-scheduled"
+                  data-bs-toggle="tab"
+                  data-bs-target="#panel-scheduled"
+                  type="button"
+                  role="tab"
+                  aria-controls="panel-scheduled"
+                  aria-selected="false"
+                >
+                  Scheduled Interviews
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="tab-interviewers"
+                  data-bs-toggle="tab"
+                  data-bs-target="#panel-interviewers"
+                  type="button"
+                  role="tab"
+                  aria-controls="panel-interviewers"
+                  aria-selected="false"
+                >
+                  Interviewers
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tab-content p-3 p-md-4" id="interviewTabContent">
+            <div
+              class="tab-pane fade show active"
+              id="panel-dashboard"
+              role="tabpanel"
+              aria-labelledby="tab-dashboard"
+            >
+              <div id="interviewKpis" class="row g-3"></div>
+            </div>
+
+            <div
+              class="tab-pane fade"
+              id="panel-scheduled"
+              role="tabpanel"
+              aria-labelledby="tab-scheduled"
+            >
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span id="interviewCount" class="small text-secondary">Showing 0 interviews</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover interview-table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Candidate</th>
+                      <th>Job Opening</th>
+                      <th>Interview Type</th>
+                      <th>Interviewer</th>
+                      <th>Scheduled Date/Time</th>
+                      <th>Status</th>
+                      <th>Rating</th>
+                      <th>Feedback</th>
+                      <th class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="interviewTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div
+              class="tab-pane fade"
+              id="panel-interviewers"
+              role="tabpanel"
+              aria-labelledby="tab-interviewers"
+            >
+              <div id="interviewerList" class="interview-list"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- Alert host for toast-style messages -->
+      <div id="interviewAlertHost" class="mb-3" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <!-- TEMPORARY CDN: Remove once local Bootstrap JS bundle is added to assets/js/ -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script src="assets/js/component-loader.js"></script>
+  <script type="module" src="assets/js/interview/interview-app.js"></script>
+
+  <!-- Schedule Interview Modal -->
+  <div
+    class="modal fade"
+    id="interviewScheduleModal"
+    tabindex="-1"
+    aria-labelledby="interviewScheduleModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <form id="interviewScheduleForm" class="modal-content" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5 fw-bold" id="interviewScheduleModalTitle">Schedule Interview</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="scheduleCandidateId" class="form-label fw-semibold">Candidate Code *</label>
+                <input type="text" id="scheduleCandidateId" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label for="scheduleCandidateName" class="form-label fw-semibold">Candidate Name *</label>
+                <input type="text" id="scheduleCandidateName" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label for="scheduleJobOpeningId" class="form-label fw-semibold">Job Opening ID *</label>
+                <input type="text" id="scheduleJobOpeningId" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label for="scheduleJobTitle" class="form-label fw-semibold">Job Title *</label>
+                <input type="text" id="scheduleJobTitle" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label for="scheduleInterviewType" class="form-label fw-semibold">Interview Type *</label>
+                <select id="scheduleInterviewType" class="form-select" required></select>
+              </div>
+              <div class="col-md-6">
+                <label for="scheduleInterviewer" class="form-label fw-semibold">Interviewer *</label>
+                <select id="scheduleInterviewer" class="form-select" required></select>
+              </div>
+              <div class="col-md-6">
+                <label for="scheduleDateTime" class="form-label fw-semibold">Scheduled Date/Time *</label>
+                <input type="datetime-local" id="scheduleDateTime" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label for="scheduleDuration" class="form-label fw-semibold">Duration (minutes)</label>
+                <input type="number" id="scheduleDuration" class="form-control" value="60" min="15" />
+              </div>
+              <div class="col-12">
+                <label for="scheduleLocation" class="form-label fw-semibold">Location</label>
+                <input type="text" id="scheduleLocation" class="form-control" />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Schedule Interview</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interview Feedback Modal -->
+  <div
+    class="modal fade"
+    id="interviewFeedbackModal"
+    tabindex="-1"
+    aria-labelledby="interviewFeedbackModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <form id="interviewFeedbackForm" class="modal-content" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5 fw-bold" id="interviewFeedbackModalTitle">Interview Feedback</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="interview-feedback-form">
+              <div class="row g-3 mb-3">
+                <div class="col-12">
+                  <label class="form-label fw-semibold">Candidate</label>
+                  <p id="feedbackCandidateName" class="form-control-plaintext"></p>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold">Interview Type</label>
+                  <p id="feedbackInterviewType" class="form-control-plaintext"></p>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold">Interviewer</label>
+                  <p id="feedbackInterviewerName" class="form-control-plaintext"></p>
+                </div>
+                <input type="hidden" id="feedbackInterviewId" />
+                <div class="col-12">
+                  <label for="feedbackRating" class="form-label fw-semibold">Rating (1-5) *</label>
+                  <select id="feedbackRating" class="form-select" required></select>
+                </div>
+                <div class="col-12">
+                  <label for="feedbackComments" class="form-label fw-semibold">Feedback Comments</label>
+                  <textarea id="feedbackComments" class="form-control" rows="4"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Feedback</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
