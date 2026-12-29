@@ -1,0 +1,208 @@
+/*
+ * Isolated Recruitment Module Stylesheet
+ * Scoped strictly under .recruitment-module so it never collides with global styles.
+ * Uses CSS variables with safe fallbacks so shared tokens from variables.css apply automatically.
+ */
+
+.recruitment-module {
+  --rec-bg: var(--bg-page, #f8fafc);
+  --rec-surface: var(--bg-surface, #ffffff);
+  --rec-surface-muted: var(--bg-muted, #f1f5f9);
+  --rec-border: var(--border-color, #e2e8f0);
+  --rec-text: var(--text-primary, #0f172a);
+  --rec-text-muted: var(--text-secondary, #64748b);
+  --rec-primary: var(--color-primary, #1d4ed8);
+  --rec-radius: var(--border-radius-md, 0.75rem);
+
+  color: var(--rec-text);
+  background-color: var(--rec-bg);
+  min-height: 100vh;
+}
+
+.recruitment-module .rec-header-card,
+.recruitment-module .rec-kpi-card,
+.recruitment-module .rec-panel-card {
+  background-color: var(--rec-surface);
+  border: 1px solid var(--rec-border);
+  border-radius: var(--rec-radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.recruitment-module .rec-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rec-primary);
+}
+
+.recruitment-module .rec-kpi-value {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--rec-text);
+}
+
+.recruitment-module .rec-kpi-label {
+  font-size: 0.8125rem;
+  color: var(--rec-text-muted);
+}
+
+.recruitment-module .rec-tabs .nav-link {
+  color: var(--rec-text-muted);
+  font-weight: 600;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.75rem 1.125rem;
+}
+
+.recruitment-module .rec-tabs .nav-link:hover {
+  color: var(--rec-text);
+}
+
+.recruitment-module .rec-tabs .nav-link.active {
+  color: var(--rec-primary);
+  background-color: transparent;
+  border-bottom-color: var(--rec-primary);
+}
+
+.recruitment-module .rec-table th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--rec-text-muted);
+  background-color: var(--rec-surface-muted);
+  border-bottom: 1px solid var(--rec-border);
+  white-space: nowrap;
+}
+
+.recruitment-module .rec-table td {
+  vertical-align: middle;
+  border-color: var(--rec-border);
+}
+
+.recruitment-module .rec-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28em 0.65em;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.recruitment-module .rec-badge--applied {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+.recruitment-module .rec-badge--screening {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.recruitment-module .rec-badge--interview {
+  background-color: #ede9fe;
+  color: #6d28d9;
+}
+
+.recruitment-module .rec-badge--offer {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.recruitment-module .rec-badge--hired,
+.recruitment-module .rec-badge--open {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.recruitment-module .rec-badge--rejected,
+.recruitment-module .rec-badge--closed {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.recruitment-module .rec-badge--on-hold {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.recruitment-module .rec-badge--draft {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.recruitment-module .rec-skill-chip {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  margin: 0.125rem 0.25rem 0.125rem 0;
+  font-size: 0.75rem;
+  border-radius: 0.375rem;
+  background-color: var(--rec-surface-muted);
+  color: var(--rec-text);
+  border: 1px solid var(--rec-border);
+}
+
+.recruitment-module .rec-pipeline-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.recruitment-module .rec-stage-column {
+  background-color: var(--rec-surface-muted);
+  border: 1px solid var(--rec-border);
+  border-radius: var(--rec-radius);
+  padding: 0.875rem;
+  min-height: 260px;
+}
+
+.recruitment-module .rec-stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rec-border);
+}
+
+.recruitment-module .rec-pipeline-card {
+  background-color: var(--rec-surface);
+  border: 1px solid var(--rec-border);
+  border-radius: 0.625rem;
+  padding: 0.875rem;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.recruitment-module .rec-pipeline-card:last-child {
+  margin-bottom: 0;
+}
+
+.recruitment-module .rec-pipeline-card-title {
+  font-weight: 600;
+  color: var(--rec-text);
+}
+
+.recruitment-module .rec-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.recruitment-module .rec-empty-state {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--rec-text-muted);
+}

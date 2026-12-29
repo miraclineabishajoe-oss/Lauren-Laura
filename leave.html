@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leave Management</title>
+
+  <!-- Shared repository CSS placeholders (untouched, ready for future integration) -->
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+
+  <!-- TEMPORARY CDN: Remove once assets/css/bootstrap.min.css and local JS bundle are populated -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+
+  <!-- Isolated Member 3 Leave stylesheet -->
+  <link rel="stylesheet" href="assets/css/leave.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <div id="sidebar-area"></div>
+  <div class="main-area">
+    <!-- Empty box: the topbar will appear here -->
+    <div id="topbar-area"></div>
+    <main class="content-area">
+      <div id="page-header-area"
+       data-title="Leave"
+       data-subtitle="Manage employee leave requests, approvals and time off"
+       data-breadcrumb="Home,Attendance,Leave"></div>
+      <div id="leave-module-root" class="leave-module container-fluid py-4 px-lg-4">
+        <!-- Module Header -->
+        <section class="leave-header-card p-4 mb-4">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+              <h1 class="h3 fw-bold mb-1">Leave Management</h1>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" id="btnGoToImportTab" class="btn btn-primary">
+                Import Leave CSV
+              </button>
+              <button type="button" id="btnDownloadSampleCsv" class="btn btn-outline-primary">
+                Download Sample CSV
+              </button>
+              <button type="button" id="btnApplyLeave" class="btn btn-primary">
+                Apply for Leave
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tabbed Workspace -->
+        <section class="leave-panel-card">
+          <div class="px-3 pt-2 border-bottom">
+            <ul class="nav nav-tabs leave-tabs" id="leaveTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link active"
+                  id="tab-dashboard"
+                  data-bs-toggle="tab"
+                  data-bs-target="#panel-dashboard"
+                  type="button"
+                  role="tab"
+                  aria-controls="panel-dashboard"
+                  aria-selected="true"
+                >
+                  Dashboard
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="tab-applications"
+                  data-bs-toggle="tab"
+                  data-bs-target="#panel-applications"
+                  type="button"
+                  role="tab"
+                  aria-controls="panel-applications"
+                  aria-selected="false"
+                >
+                  Applications
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="tab-balances"
+                  data-bs-toggle="tab"
+                  data-bs-target="#panel-balances"
+                  type="button"
+                  role="tab"
+                  aria-controls="panel-balances"
+                  aria-selected="false"
+                >
+                  Balances
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="tab-leave-types"
+                  data-bs-toggle="tab"
+                  data-bs-target="#panel-leave-types"
+                  type="button"
+                  role="tab"
+                  aria-controls="panel-leave-types"
+                  aria-selected="false"
+                >
+                  Leave Types &amp; Policies
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="tab-approvals"
+                  data-bs-toggle="tab"
+                  data-bs-target="#panel-approvals"
+                  type="button"
+                  role="tab"
+                  aria-controls="panel-approvals"
+                  aria-selected="false"
+                >
+                  Approvals
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tab-content p-3 p-md-4" id="leaveTabContent">
+            <div
+              class="tab-pane fade show active"
+              id="panel-dashboard"
+              role="tabpanel"
+              aria-labelledby="tab-dashboard"
+            >
+              <div id="leave-dashboard-kpis" class="row g-3"></div>
+            </div>
+
+            <div
+              class="tab-pane fade"
+              id="panel-applications"
+              role="tabpanel"
+              aria-labelledby="tab-applications"
+            >
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span id="leave-applications-count" class="small text-secondary">Showing 0 requests</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover leave-table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Employee</th>
+                      <th>Leave Period</th>
+                      <th>Type</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leave-applications-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div
+              class="tab-pane fade"
+              id="panel-balances"
+              role="tabpanel"
+              aria-labelledby="tab-balances"
+            >
+              <div id="leave-balances" class="leave-balance-list"></div>
+            </div>
+
+            <div
+              class="tab-pane fade"
+              id="panel-leave-types"
+              role="tabpanel"
+              aria-labelledby="tab-leave-types"
+            >
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="small text-secondary">Configured leave types</span>
+                <button type="button" id="btnAddLeaveType" class="btn btn-outline-primary btn-sm">
+                  Add Type
+                </button>
+              </div>
+              <div id="leave-leave-types" class="leave-type-list"></div>
+            </div>
+
+            <div
+              class="tab-pane fade"
+              id="panel-approvals"
+              role="tabpanel"
+              aria-labelledby="tab-approvals"
+            >
+              <div id="leave-approvals" class="leave-approval-list"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- TEMPORARY CDN: Remove once local Bootstrap JS bundle is added to assets/js/ -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script src="assets/js/component-loader.js"></script>
+  <script type="module" src="assets/js/leave/leave-app.js"></script>
+
+  <!-- Apply for Leave modal -->
+  <div
+    class="modal fade"
+    id="leaveFormModal"
+    tabindex="-1"
+    aria-labelledby="leaveFormModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <form id="leaveForm" class="modal-content" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5 fw-bold" id="leaveFormModalTitle">Apply for Leave</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="leaveFormIdInput" />
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="applyEmployee" class="form-label fw-semibold">Employee *</label>
+                <select id="applyEmployee" class="form-select" required></select>
+              </div>
+              <div class="col-md-6">
+                <label for="applyType" class="form-label fw-semibold">Leave Type *</label>
+                <select id="applyType" class="form-select" required></select>
+              </div>
+              <div class="col-md-6">
+                <label for="applyStart" class="form-label fw-semibold">Start Date *</label>
+                <input type="date" id="applyStart" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label for="applyEnd" class="form-label fw-semibold">End Date *</label>
+                <input type="date" id="applyEnd" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Half Day</label>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="applyHalfDay" />
+                  <label class="form-check-label" for="applyHalfDay">Half day</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <label for="applyReason" class="form-label fw-semibold">Reason</label>
+                <textarea id="applyReason" class="form-control" rows="3"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- CSV import helper input (opened by the Import Leave CSV button) -->
+  <input type="file" id="leaveCsvFileInput" accept=".csv,text/csv" style="display:none" />
+
+  <!-- CSV preview and summary containers -->
+  <div id="leaveCsvPreview" class="mt-3"></div>
+  <div id="leaveCsvSummary" class="mt-3"></div>
+  <button type="button" id="btnImportCsvConfirmed" class="btn btn-primary mt-2 d-none">Import Valid Rows</button>
+</body>
+</html>

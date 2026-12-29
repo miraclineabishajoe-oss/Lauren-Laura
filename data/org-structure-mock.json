@@ -1,0 +1,145 @@
+{
+  "jobLevels": [
+    "L1 - Associate",
+    "L2 - Specialist",
+    "L3 - Senior",
+    "L4 - Lead",
+    "L5 - Manager"
+  ],
+  "statuses": [
+    "Active",
+    "Inactive"
+  ],
+  "departments": [
+    {
+      "id": "dept-eng",
+      "code": "DEPT-ENG",
+      "name": "Engineering",
+      "head": "Kavita Iyer",
+      "description": "Frontend, backend, and platform engineering teams delivering multi-client HR software.",
+      "status": "Active"
+    },
+    {
+      "id": "dept-hr",
+      "code": "DEPT-HR",
+      "name": "Human Resources",
+      "head": "Priya Natarajan",
+      "description": "Employee onboarding, HR operations, policy governance, and people support.",
+      "status": "Active"
+    },
+    {
+      "id": "dept-rec",
+      "code": "DEPT-REC",
+      "name": "Recruitment",
+      "head": "Nandini Bose",
+      "description": "Talent acquisition, candidate sourcing, interview coordination, and hiring pipelines.",
+      "status": "Active"
+    },
+    {
+      "id": "dept-cd",
+      "code": "DEPT-CD",
+      "name": "Client Delivery",
+      "head": "Siddharth Verma",
+      "description": "Client implementation, operational onboarding, and delivery readiness support.",
+      "status": "Active"
+    },
+    {
+      "id": "dept-qa",
+      "code": "DEPT-QA",
+      "name": "Quality Assurance",
+      "head": "Vikramaditya Rao",
+      "description": "Functional validation, regression testing, and release quality verification.",
+      "status": "Active"
+    },
+    {
+      "id": "dept-cr",
+      "code": "DEPT-CR",
+      "name": "Client Relations",
+      "head": "Arjun Deshpande",
+      "description": "Client stakeholder management, SLA tracking, and ongoing account support.",
+      "status": "Active"
+    },
+    {
+      "id": "dept-adm",
+      "code": "DEPT-ADM",
+      "name": "Facilities & Admin",
+      "head": "Ramesh Kulkarni",
+      "description": "Legacy workplace administration unit retained for archival reference.",
+      "status": "Inactive"
+    }
+  ],
+  "designations": [
+    {
+      "id": "desig-sfe",
+      "title": "Senior Frontend Developer",
+      "departmentId": "dept-eng",
+      "jobLevel": "L3 - Senior",
+      "description": "Builds accessible, modular HTML5, CSS3, Bootstrap, and JavaScript user interfaces.",
+      "status": "Active"
+    },
+    {
+      "id": "desig-em",
+      "title": "Engineering Manager",
+      "departmentId": "dept-eng",
+      "jobLevel": "L5 - Manager",
+      "description": "Leads engineering squads, architecture reviews, and technical delivery milestones.",
+      "status": "Active"
+    },
+    {
+      "id": "desig-hro",
+      "title": "HR Operations Specialist",
+      "departmentId": "dept-hr",
+      "jobLevel": "L2 - Specialist",
+      "description": "Manages employee records, onboarding checklists, and document verification.",
+      "status": "Active"
+    },
+    {
+      "id": "desig-hrl",
+      "title": "People Operations Lead",
+      "departmentId": "dept-hr",
+      "jobLevel": "L4 - Lead",
+      "description": "Oversees HR service delivery and multi-client people operations standards.",
+      "status": "Active"
+    },
+    {
+      "id": "desig-tac",
+      "title": "Talent Acquisition Coordinator",
+      "departmentId": "dept-rec",
+      "jobLevel": "L2 - Specialist",
+      "description": "Coordinates job openings, candidate screening, and recruitment pipeline stages.",
+      "status": "Active"
+    },
+    {
+      "id": "desig-pia",
+      "title": "Payroll Implementation Analyst",
+      "departmentId": "dept-cd",
+      "jobLevel": "L2 - Specialist",
+      "description": "Handles client data onboarding, attendance readiness, and implementation handoffs.",
+      "status": "Active"
+    },
+    {
+      "id": "desig-qae",
+      "title": "QA Automation Engineer",
+      "departmentId": "dept-qa",
+      "jobLevel": "L3 - Senior",
+      "description": "Designs test suites and validates multi-browser workflow quality.",
+      "status": "Active"
+    },
+    {
+      "id": "desig-csa",
+      "title": "Client Success Associate",
+      "departmentId": "dept-cr",
+      "jobLevel": "L1 - Associate",
+      "description": "Supports day-to-day client communication and SLA service coordination.",
+      "status": "Active"
+    },
+    {
+      "id": "desig-ofc",
+      "title": "Office Coordinator",
+      "departmentId": "dept-adm",
+      "jobLevel": "L1 - Associate",
+      "description": "Archived designation previously used for regional office administration.",
+      "status": "Inactive"
+    }
+  ]
+}

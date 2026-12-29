@@ -1,0 +1,117 @@
+/*
+ * Isolated Leave Management Module Stylesheet
+ * Scoped strictly under .leave-module so it never collides with global styles.
+ */
+
+.leave-module {
+  --lv-bg: var(--bg-page, #f8fafc);
+  --lv-surface: var(--bg-surface, #ffffff);
+  --lv-surface-muted: var(--bg-muted, #f1f5f9);
+  --lv-border: var(--border-color, #e2e8f0);
+  --lv-text: var(--text-primary, #0f172a);
+  --lv-text-muted: var(--text-secondary, #64748b);
+  --lv-primary: var(--color-primary, #1d4ed8);
+  --lv-radius: var(--border-radius-md, 0.75rem);
+
+  color: var(--lv-text);
+  background-color: var(--lv-bg);
+  min-height: 100vh;
+}
+
+.leave-module .leave-header-card,
+.leave-module .leave-panel-card {
+  background-color: var(--lv-surface);
+  border: 1px solid var(--lv-border);
+  border-radius: var(--lv-radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.leave-module .leave-kpi-card {
+  background-color: var(--lv-surface);
+  border: 1px solid var(--lv-border);
+  border-radius: var(--lv-radius);
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.leave-module .leave-kpi-value {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--lv-text);
+}
+
+.leave-module .leave-kpi-label {
+  font-size: 0.8125rem;
+  color: var(--lv-text-muted);
+}
+
+.leave-module .leave-tabs .nav-link {
+  color: var(--lv-text-muted);
+  font-weight: 600;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.75rem 1.125rem;
+}
+
+.leave-module .leave-tabs .nav-link:hover {
+  color: var(--lv-text);
+}
+
+.leave-module .leave-tabs .nav-link.active {
+  color: var(--lv-primary);
+  background-color: transparent;
+  border-bottom-color: var(--lv-primary);
+}
+
+.leave-module .leave-table th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--lv-text-muted);
+  background-color: var(--lv-surface-muted);
+  border-bottom: 1px solid var(--lv-border);
+  white-space: nowrap;
+}
+
+.leave-module .leave-table td {
+  vertical-align: middle;
+  border-color: var(--lv-border);
+}
+
+.leave-module .leave-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25em 0.6em;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.leave-module .leave-badge--approved {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.leave-module .leave-badge--pending {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.leave-module .leave-badge--rejected {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.leave-module .leave-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.leave-module .leave-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--lv-border);
+}
