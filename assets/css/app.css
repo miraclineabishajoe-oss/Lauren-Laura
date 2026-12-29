@@ -81,3 +81,23 @@ body {
     display: inline-block;
   }
 }
+.sidebar summary {
+  padding: 12px 20px;
+  color: #cfd8e3;
+  cursor: pointer;
+  list-style: none;
+}
+.sidebar summary::-webkit-details-marker {
+  display: none;
+}
+.sidebar summary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+.sidebar summary i {
+  margin-right: 10px;
+}
+.sidebar details a {
+  padding-left: 50px;
+  font-size: 0.95rem;
+}

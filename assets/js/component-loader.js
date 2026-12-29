@@ -26,6 +26,8 @@ function highlightCurrentLink() {
   document.querySelectorAll(".sidebar a[data-href]").forEach(function (link) {
     if (link.pathname === window.location.pathname) {
       link.classList.add("active");
+            const group = link.closest("details");
+      if (group) group.open = true;
     }
   });
 }
