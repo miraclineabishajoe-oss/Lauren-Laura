@@ -190,6 +190,25 @@ export async function initEmployeesData() {
     // Ignore localStorage errors (private mode, quota exceeded, etc.)
   }
 
+  // Load persisted employees from localStorage
+  try {
+    const stored = localStorage.getItem('hrms_employees');
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed)) {
+        const existingIds = new Set(state.employees.map((emp) => emp.id));
+        for (const emp of parsed) {
+          if (!existingIds.has(emp.id)) {
+            state.employees.push(clone(emp));
+            existingIds.add(emp.id);
+          }
+        }
+      }
+    }
+  } catch (e) {
+    // Ignore localStorage errors (private mode, quota exceeded, etc.)
+  }
+
   state.initialized = true;
 
   return {
@@ -369,6 +388,13 @@ export function saveEmployee(payload) {
       status,
     };
 
+    // Persist to localStorage
+    try {
+      localStorage.setItem('hrms_employees', JSON.stringify(state.employees));
+    } catch (e) {
+      // Ignore localStorage errors (private mode, quota exceeded, etc.)
+    }
+
     return getEmployeeById(payload.id);
   }
 
@@ -399,6 +425,14 @@ export function saveEmployee(payload) {
   };
 
   state.employees.unshift(newEmployee);
+
+  // Persist to localStorage
+  try {
+    localStorage.setItem('hrms_employees', JSON.stringify(state.employees));
+  } catch (e) {
+    // Ignore localStorage errors (private mode, quota exceeded, etc.)
+  }
+
   return getEmployeeById(newEmployee.id);
 }
 
