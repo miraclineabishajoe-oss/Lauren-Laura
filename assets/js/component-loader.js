@@ -26,18 +26,16 @@ function highlightCurrentLink() {
   document.querySelectorAll(".sidebar a[data-href]").forEach(function (link) {
     if (link.pathname === window.location.pathname) {
       link.classList.add("active");
-            const group = link.closest("details");
+      const group = link.closest("details");
       if (group) group.open = true;
     }
   });
 }
 
-// Fills the page header with the words the page gave it
 function fillPageHeader(box) {
   box.querySelector("#ph-title").textContent = box.dataset.title || "";
   box.querySelector("#ph-subtitle").textContent = box.dataset.subtitle || "";
 
-  // Path line, for example "Home,Payroll,Payroll Runs"
   const crumbs = (box.dataset.breadcrumb || "").split(",");
   const crumbList = box.querySelector("#ph-breadcrumb");
   crumbs.forEach(function (name, index) {
@@ -59,11 +57,46 @@ function fillPageHeader(box) {
     crumbList.appendChild(item);
   });
 
-  // Button on the right (only shows if the page asked for one)
   if (box.dataset.actionText) {
     const button = box.querySelector("#ph-action");
     button.textContent = box.dataset.actionText;
     button.classList.remove("d-none");
+  }
+}
+
+// Fills every stat card on the page with its label, number and icon
+async function fillStatCards() {
+  const cards = document.querySelectorAll("[data-stat-card]");
+  if (!cards.length) return;
+
+  try {
+    const response = await fetch(APP_ROOT + "components/stat-card.html");
+    if (!response.ok) {
+      throw new Error("Could not find components/stat-card.html");
+    }
+    const template = await response.text();
+
+    cards.forEach(function (card) {
+      card.innerHTML = template;
+      card.querySelector(".sc-label").textContent = card.dataset.label || "";
+      card.querySelector(".sc-value").textContent = card.dataset.value || "";
+
+      const icon = card.querySelector(".sc-icon");
+      if (card.dataset.icon) {
+        icon.classList.add(card.dataset.icon);
+      } else {
+        icon.remove();
+      }
+
+      const trend = card.querySelector(".sc-trend");
+      if (card.dataset.trend) {
+        trend.textContent = card.dataset.trend;
+      } else {
+        trend.remove();
+      }
+    });
+  } catch (error) {
+    console.error(error);
   }
 }
 
@@ -76,6 +109,8 @@ async function startApp() {
     await loadComponent("page-header-area", "components/page-header.html");
     fillPageHeader(headerBox);
   }
+
+  await fillStatCards();
 
   fixSidebarLinks();
   highlightCurrentLink();
