@@ -14,7 +14,7 @@ import {
   updateLeaveType,
   toggleLeaveTypeActive,
   importLeaveRows,
-} from '../../../services/leave-service.js';
+} from '../../services/leave-service.js';
 
 function escapeHtml(value) {
   return String(value ?? '')

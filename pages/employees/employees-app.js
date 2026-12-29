@@ -7,7 +7,7 @@ import {
   getEmploymentStatuses,
   getEmploymentTypes,
   saveEmployee,
-} from '../../../services/employees-module-service.js';
+} from '../../services/employees-module-service.js';
 import { createEmployeeDirectoryView } from './employee-directory-view.js';
 import { createEmployeeProfileView } from './employee-profile-view.js';
 import { createOnboardingView } from './onboarding-view.js';

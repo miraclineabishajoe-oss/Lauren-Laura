@@ -2,7 +2,7 @@ import {
   getAttendanceDashboardMetrics,
   getReferenceDate,
   initAttendanceData,
-} from '../../../services/attendance-service.js';
+} from '../../services/attendance-service.js';
 import { createAttendanceRecordsView } from './attendance-records-view.js';
 import { createAttendanceCalendarView } from './attendance-calendar-view.js';
 import { createAttendanceImportView } from './attendance-import-view.js';

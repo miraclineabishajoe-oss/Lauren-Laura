@@ -9,7 +9,7 @@ import {
   addInterview,
   updateInterview,
   deleteInterview,
-} from '../../../services/interview-service.js';
+} from '../../services/interview-service.js';
 
 function escapeHtml(value) {
   return String(value ?? '')

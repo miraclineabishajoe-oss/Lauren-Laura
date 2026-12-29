@@ -1,7 +1,7 @@
 import {
   initRecruitmentData,
   getRecruitmentMetrics,
-} from '../../../services/recruitment-service.js';
+} from '../../services/recruitment-service.js';
 import { createCandidatesView } from './candidates-view.js';
 import { createJobOpeningsView } from './job-openings-view.js';
 import { createPipelineView } from './pipeline-view.js';

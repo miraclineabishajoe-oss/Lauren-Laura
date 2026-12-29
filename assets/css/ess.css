@@ -1,0 +1,147 @@
+/*
+ * Isolated Employee Self-Service (ESS) Module Stylesheet
+ * Scoped strictly under .ess-module so it never collides with global styles.
+ */
+
+.ess-module {
+  --ess-bg: var(--bg-page, #f8fafc);
+  --ess-surface: var(--bg-surface, #ffffff);
+  --ess-surface-muted: var(--bg-muted, #f1f5f9);
+  --ess-border: var(--border-color, #e2e8f0);
+  --ess-text: var(--text-primary, #0f172a);
+  --ess-text-muted: var(--text-secondary, #64748b);
+  --ess-primary: var(--color-primary, #1d4ed8);
+  --ess-radius: var(--border-radius-md, 0.75rem);
+
+  color: var(--ess-text);
+  background-color: var(--ess-bg);
+  min-height: 100vh;
+}
+
+.ess-module .ess-header-card,
+.ess-module .ess-panel-card {
+  background-color: var(--ess-surface);
+  border: 1px solid var(--ess-border);
+  border-radius: var(--ess-radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.ess-module .ess-kpi-card {
+  background-color: var(--ess-surface);
+  border: 1px solid var(--ess-border);
+  border-radius: var(--ess-radius);
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.ess-module .ess-kpi-value {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ess-text);
+}
+
+.ess-module .ess-kpi-label {
+  font-size: 0.8125rem;
+  color: var(--ess-text-muted);
+}
+
+.ess-module .ess-table th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ess-text-muted);
+  background-color: var(--ess-surface-muted);
+  border-bottom: 1px solid var(--ess-border);
+  white-space: nowrap;
+}
+
+.ess-module .ess-table td {
+  vertical-align: middle;
+  border-color: var(--ess-border);
+}
+
+.ess-module .ess-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25em 0.6em;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ess-module .ess-badge--verified {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.ess-module .ess-badge--pending {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.ess-module .ess-badge--submitted {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.ess-module .ess-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ess-module .ess-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--ess-border);
+}
+
+.ess-module .ess-quick-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background-color: var(--ess-surface);
+  border: 1px solid var(--ess-border);
+  border-radius: var(--ess-radius);
+  text-decoration: none;
+  color: var(--ess-text);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.ess-module .ess-quick-link:hover {
+  background-color: var(--ess-surface-muted);
+}
+
+.ess-module .ess-quick-link i {
+  font-size: 1.25rem;
+  color: var(--ess-primary);
+}
+
+.ess-module .ess-profile-card {
+  background-color: var(--ess-surface);
+  border: 1px solid var(--ess-border);
+  border-radius: var(--ess-radius);
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.ess-module .ess-profile-field {
+  margin-bottom: 1rem;
+}
+
+.ess-module .ess-profile-field-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ess-text-muted);
+}
+
+.ess-module .ess-profile-field-value {
+  font-size: 0.9375rem;
+  color: var(--ess-text);
+}

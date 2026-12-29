@@ -1,7 +1,7 @@
 import {
   initOrgStructureData,
   getOrgMetrics,
-} from '../../../services/org-structure-service.js';
+} from '../../services/org-structure-service.js';
 import { createDepartmentsView } from './departments-view.js';
 import { createDesignationsView } from './designations-view.js';
 
