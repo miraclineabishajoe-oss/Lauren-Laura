@@ -38,9 +38,27 @@
     <div data-stat-card data-label="Documents expiring" data-value="3" data-icon="bi-file-earmark-x"></div>
   </div>
 </div>
+<h5 class="mt-4">Recent clients</h5>
+<div id="clients-table"></div>
     </main>
   </div>
 
   <script src="assets/js/component-loader.js"></script>
+  <script src="assets/js/data-table.js"></script>
+<script>
+  renderDataTable(
+    "clients-table",
+    [
+      { key: "name", label: "Client" },
+      { key: "sites", label: "Sites" },
+      { key: "status", label: "Status", badge: true }
+    ],
+    [
+      { name: "Initech Solutions", sites: 3, status: "Active" },
+      { name: "Stark Industries", sites: 5, status: "Active" },
+      { name: "Globex Industries", sites: 2, status: "Pending Approval" }
+    ]
+  );
+</script>
 </body>
 </html>
