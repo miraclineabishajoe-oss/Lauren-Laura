@@ -8,7 +8,7 @@ const InvoiceDetailPage = (function () {
         establishment: null,
         billingPeriod: null,
         dueDate: null,
-        lineItemsBody: null,
+        lineItemsContainer: null,
         taxAmount: null,
         totalAmount: null,
         paymentStatus: null
@@ -21,20 +21,18 @@ const InvoiceDetailPage = (function () {
         elements.establishment = document.getElementById('detail-establishment');
         elements.billingPeriod = document.getElementById('detail-billing-period');
         elements.dueDate = document.getElementById('detail-due-date');
-        elements.lineItemsBody = document.getElementById('line-items-body');
+        elements.lineItemsContainer = document.getElementById('line-items-data-table');
         elements.taxAmount = document.getElementById('summary-tax-amount');
         elements.totalAmount = document.getElementById('summary-total-amount');
         elements.paymentStatus = document.getElementById('summary-payment-status');
     }
 
     function showMessage(message) {
-        elements.lineItemsBody.innerHTML = `
-            <tr>
-                <td colspan="4" class="text-center py-4 text-muted">
-                    <i class="bi bi-exclamation-triangle text-danger me-1"></i>
-                    ${escapeHtml(message)}
-                </td>
-            </tr>
+        elements.lineItemsContainer.innerHTML = `
+            <div class="text-center py-4 text-muted">
+                <i class="bi bi-exclamation-triangle text-danger me-1"></i>
+                ${escapeHtml(message)}
+            </div>
         `;
     }
 
@@ -54,15 +52,22 @@ const InvoiceDetailPage = (function () {
             elements.paymentStatus.className = `badge bg-${getPaymentStatusBadgeClass(invoice.paymentStatus)}`;
             elements.paymentStatus.textContent = invoice.paymentStatus;
 
-            // Render line items
-            elements.lineItemsBody.innerHTML = invoice.lineItems.map(item => `
-                <tr>
-                    <td>${escapeHtml(item.description)}</td>
-                    <td>${item.quantity}</td>
-                    <td>${formatCurrency(item.rate)}</td>
-                    <td>${formatCurrency(item.amount)}</td>
-                </tr>
-            `).join('');
+            // Render line items using reusable data table
+            const columns = [
+                { key: 'description', label: 'Description' },
+                { key: 'quantity', label: 'Quantity' },
+                { key: 'rate', label: 'Rate' },
+                { key: 'amount', label: 'Amount' }
+            ];
+
+            const rows = (invoice.lineItems || []).map(item => ({
+                description: item.description,
+                quantity: item.quantity,
+                rate: formatCurrency(item.rate),
+                amount: formatCurrency(item.amount)
+            }));
+
+            await renderDataTable('line-items-data-table', columns, rows);
 
         } catch (error) {
             console.error('Failed to load invoice:', error);
@@ -96,6 +101,14 @@ const InvoiceDetailPage = (function () {
     }
 
     function bindEvents() {
+        // Delegate click on the shared header button since component-loader injects it asynchronously
+        document.addEventListener('click', (event) => {
+            const actionBtn = event.target.closest('#ph-action');
+            if (actionBtn) {
+                window.location.href = 'invoices.html';
+            }
+        });
+
         const urlParams = new URLSearchParams(window.location.search);
         const invoiceNumber = urlParams.get('invoiceNumber');
 
