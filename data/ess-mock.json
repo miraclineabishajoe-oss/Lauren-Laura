@@ -1,0 +1,47 @@
+{
+  "referenceDate": "2026-12-18",
+  "employee": {
+    "id": "emp-101",
+    "employeeCode": "EMP-2026-001",
+    "fullName": "Vikramaditya Rao",
+    "workEmail": "vikram.rao@laurenlaura.test",
+    "personalEmail": "vikram.rao.personal@example.test",
+    "phone": "9800020101",
+    "dateOfBirth": "1996-04-14",
+    "departmentId": "dept-qa",
+    "departmentName": "Quality Assurance",
+    "designationId": "desig-qae",
+    "designationTitle": "QA Automation Engineer",
+    "clientName": "Northstar Logistics",
+    "reportingManager": "Kavita Iyer",
+    "workLocation": "Bengaluru (Hybrid)",
+    "joiningDate": "2026-11-16",
+    "employmentType": "Contract",
+    "status": "Onboarding"
+  },
+  "attendanceSummary": {
+    "totalDays": 10,
+    "present": 7,
+    "absent": 1,
+    "late": 1,
+    "halfDay": 1,
+    "onLeave": 0
+  },
+  "leaveBalance": {
+    "casual": { "allocated": 12, "used": 2, "pending": 1, "available": 9 },
+    "sick": { "allocated": 5, "used": 1, "pending": 0, "available": 4 },
+    "maternity": { "allocated": 60, "used": 0, "pending": 0, "available": 60 }
+  },
+  "documents": [
+    { "id": "doc-101-1", "name": "Government Photo ID", "category": "Identity", "updatedDate": "2026-11-16", "status": "Verified" },
+    { "id": "doc-101-2", "name": "Signed Offer & Contract", "category": "Employment", "updatedDate": "2026-11-17", "status": "Verified" },
+    { "id": "doc-101-3", "name": "Prior Experience Certificate", "category": "Background", "updatedDate": "2026-11-20", "status": "Submitted" },
+    { "id": "doc-101-4", "name": "Address Proof", "category": "Identity", "updatedDate": "2026-11-16", "status": "Pending" }
+  ],
+  "quickLinks": [
+    { "id": "profile", "label": "My Profile", "href": "#", "icon": "bi bi-person" },
+    { "id": "attendance", "label": "My Attendance", "href": "#", "icon": "bi bi-calendar-check" },
+    { "id": "leave", "label": "My Leave", "href": "#", "icon": "bi bi-calendar-week" },
+    { "id": "documents", "label": "My Documents", "href": "#", "icon": "bi bi-file-earmark" }
+  ]
+}
