@@ -19,7 +19,6 @@ const OutputCataloguePage = (function () {
         errorMessage: null,
         emptyState: null,
         tableContainer: null,
-        tableBody: null,
         recordCount: null
     };
 
@@ -33,7 +32,6 @@ const OutputCataloguePage = (function () {
         elements.errorMessage = document.getElementById('error-message');
         elements.emptyState = document.getElementById('empty-state');
         elements.tableContainer = document.getElementById('table-container');
-        elements.tableBody = document.getElementById('output-catalogue-body');
         elements.recordCount = document.getElementById('record-count');
     }
 
@@ -101,35 +99,37 @@ const OutputCataloguePage = (function () {
 
         try {
             const result = await ComplianceService.getStatutoryOutputs(getActiveFilters());
-            renderTable(result.data);
+            await renderTable(result.data);
         } catch (error) {
             showState(STATE.ERROR, error.message);
         }
     }
 
-    function renderTable(items) {
+    async function renderTable(items) {
         if (!items || items.length === 0) {
             elements.recordCount.textContent = 'Showing 0 records';
             showState(STATE.EMPTY);
             return;
         }
 
+        const columns = [
+            { key: 'outputName', label: 'Output Name' },
+            { key: 'statutoryType', label: 'Statutory Type', badge: true },
+            { key: 'jurisdiction', label: 'Jurisdiction' },
+            { key: 'templateVersion', label: 'Template Version' },
+            { key: 'approvalStatus', label: 'Approval Status', badge: true }
+        ];
+
+        const rows = items.map(item => ({
+            outputName: item.outputName,
+            statutoryType: item.statutoryType,
+            jurisdiction: item.jurisdiction,
+            templateVersion: item.templateVersion,
+            approvalStatus: item.approvalStatus || DEFAULT_APPROVAL_STATUS
+        }));
+
         showState(STATE.DATA);
-
-        elements.tableBody.innerHTML = items.map(item => {
-            const approvalStatus = item.approvalStatus || DEFAULT_APPROVAL_STATUS;
-            const badgeClass = getStatusBadgeClass(approvalStatus);
-            return `
-                <tr>
-                    <td class="fw-medium">${escapeHtml(item.outputName)}</td>
-                    <td><span class="badge bg-light text-dark border">${escapeHtml(item.statutoryType)}</span></td>
-                    <td>${escapeHtml(item.jurisdiction)}</td>
-                    <td><code>${escapeHtml(item.templateVersion)}</code></td>
-                    <td><span class="badge bg-${escapeHtml(badgeClass)}">${escapeHtml(approvalStatus)}</span></td>
-                </tr>
-            `;
-        }).join('');
-
+        await renderDataTable('output-catalogue-data-table', columns, rows);
         elements.recordCount.textContent = `Showing ${items.length} ${items.length === 1 ? 'record' : 'records'}`;
     }
 

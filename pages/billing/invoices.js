@@ -351,7 +351,7 @@ function populateSelectWithIds(selectEl, ids, clientNames) {
         elements.btnClearFilters.addEventListener('click', () => {
             elements.filterClient.value = '';
             elements.filterBillingPeriod.value = '';
-            elements.filterPaymentStatus.value = 'All Statuses';
+            elements.filterPaymentStatus.value = '';
             currentFilters = { clientId: '', billingPeriod: '', paymentStatus: '' };
             fetchInvoices();
         });
@@ -359,7 +359,7 @@ function populateSelectWithIds(selectEl, ids, clientNames) {
         elements.btnClearFiltersEmpty.addEventListener('click', () => {
             elements.filterClient.value = '';
             elements.filterBillingPeriod.value = '';
-            elements.filterPaymentStatus.value = 'All Statuses';
+            elements.filterPaymentStatus.value = '';
             currentFilters = { clientId: '', billingPeriod: '', paymentStatus: '' };
             fetchInvoices();
         });

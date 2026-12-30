@@ -33,7 +33,6 @@ const AuditHistoryPage = (function () {
         emptyState: null,
         emptyFilteredState: null,
         tableContainer: null,
-        tableBody: null,
         recordCount: null,
         errorMessage: null
     };
@@ -54,7 +53,6 @@ const AuditHistoryPage = (function () {
         elements.emptyState = document.getElementById('empty-state');
         elements.emptyFilteredState = document.getElementById('empty-filtered-state');
         elements.tableContainer = document.getElementById('table-container');
-        elements.tableBody = document.getElementById('audit-history-body');
         elements.recordCount = document.getElementById('record-count');
         elements.errorMessage = document.getElementById('error-message');
     }
@@ -86,11 +84,27 @@ const AuditHistoryPage = (function () {
         }
     }
 
+    function populateSelectOptions(selectEl, values, defaultLabel) {
+        if (!selectEl) return;
+        const previousValue = selectEl.value;
+        selectEl.innerHTML = `<option value="">${escapeHtml(defaultLabel)}</option>`;
+        values.forEach(value => {
+            const option = document.createElement('option');
+            option.value = value;
+            option.textContent = value;
+            selectEl.appendChild(option);
+        });
+        if (previousValue && values.includes(previousValue)) {
+            selectEl.value = previousValue;
+        }
+    }
+
     async function loadFilterOptions() {
-        // Extract unique clients, users, and actions from the audit records
-        // We'll populate these dynamically after data is loaded
-        // For now, set default options
-        elements.filterAction.innerHTML = '<option value="">All Actions</option>';
+        const uniqueSorted = (key) => [...new Set(allAuditRecords.map(r => r[key]).filter(Boolean))].sort();
+
+        populateSelectOptions(elements.filterClient, uniqueSorted('client'), 'All Clients');
+        populateSelectOptions(elements.filterUser, uniqueSorted('user'), 'All Users');
+        populateSelectOptions(elements.filterAction, uniqueSorted('action'), 'All Actions');
     }
 
     async function fetchAuditHistory() {
@@ -99,14 +113,15 @@ const AuditHistoryPage = (function () {
         try {
             const result = await AuditService.getAuditHistory(currentFilters);
             allAuditRecords = result.data;
-            applyFilters();
+            await loadFilterOptions();
+            await applyFilters();
         } catch (error) {
             console.error('Failed to fetch audit history:', error);
             showState(STATE.ERROR, error.message);
         }
     }
 
-    function applyFilters() {
+    async function applyFilters() {
         filteredAuditRecords = [...allAuditRecords];
 
         if (currentFilters.client) {
@@ -140,27 +155,31 @@ const AuditHistoryPage = (function () {
             return;
         }
 
-        renderTable();
+        await renderTable();
         showState(STATE.DATA);
     }
 
-    function renderTable() {
-        let html = '';
+    async function renderTable() {
+        const columns = [
+            { key: 'dateTime', label: 'Date and Time' },
+            { key: 'user', label: 'User' },
+            { key: 'client', label: 'Client' },
+            { key: 'action', label: 'Action' },
+            { key: 'record', label: 'Record' },
+            { key: 'details', label: 'Details' }
+        ];
 
-        filteredAuditRecords.forEach(record => {
-            html += `
-                <tr data-audit-id="${record.id}">
-                    <td>${formatDateTime(record.dateTime)}</td>
-                    <td>${escapeHtml(record.user)}</td>
-                    <td>${escapeHtml(record.client)}</td>
-                    <td>${escapeHtml(record.action)}</td>
-                    <td>${escapeHtml(record.record)}</td>
-                    <td>${escapeHtml(record.details)}</td>
-                </tr>
-            `;
-        });
+        const rows = filteredAuditRecords.map(record => ({
+            dateTime: formatDateTime(record.dateTime),
+            user: record.user,
+            client: record.client,
+            action: record.action,
+            record: record.record,
+            details: record.details
+        }));
 
-        elements.tableBody.innerHTML = html;
+        await renderDataTable('audit-history-data-table', columns, rows);
+        elements.recordCount.textContent = `Showing ${filteredAuditRecords.length} of ${allAuditRecords.length} records`;
     }
 
     function formatDateTime(dateTimeString) {

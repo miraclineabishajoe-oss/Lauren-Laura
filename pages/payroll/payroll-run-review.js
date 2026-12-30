@@ -24,7 +24,7 @@ const PayrollRunReviewPage = (function () {
         reviewCommentText: null,
         emptyState: null,
         linesTableContainer: null,
-        linesTableBody: null,
+        linesDataTableBox: null,
         actionFeedback: null,
         actionFeedbackMessage: null,
         btnCloseFeedback: null,
@@ -52,7 +52,7 @@ const PayrollRunReviewPage = (function () {
         elements.reviewCommentText = document.getElementById('review-comment-text');
         elements.emptyState = document.getElementById('empty-state');
         elements.linesTableContainer = document.getElementById('lines-table-container');
-        elements.linesTableBody = document.getElementById('payroll-lines-body');
+        elements.linesDataTableBox = document.getElementById('payroll-lines-data-table');
         elements.actionFeedback = document.getElementById('action-feedback');
         elements.actionFeedbackMessage = document.getElementById('action-feedback-message');
         elements.btnCloseFeedback = document.getElementById('btn-close-feedback');
@@ -136,34 +136,34 @@ const PayrollRunReviewPage = (function () {
         }
     }
 
-    function renderEmployeeLines(lines) {
+    async function renderEmployeeLines(lines) {
         if (!lines || lines.length === 0) {
             elements.linesTableContainer.classList.add('d-none');
             elements.emptyState.classList.remove('d-none');
-            elements.linesTableBody.innerHTML = '';
+            elements.linesDataTableBox.innerHTML = '';
             return;
         }
 
         elements.emptyState.classList.add('d-none');
         elements.linesTableContainer.classList.remove('d-none');
 
-        elements.linesTableBody.innerHTML = lines.map(line => {
-            const lineBadgeColor = PayrollService.getStatusColor(line.status);
-            return `
-                <tr>
-                    <td>
-                        <div class="fw-medium">${escapeHtml(line.employeeName)}</div>
-                        <small class="text-muted">${escapeHtml(line.employeeId)}</small>
-                    </td>
-                    <td class="text-end">${escapeHtml(line.gross)}</td>
-                    <td class="text-end">${escapeHtml(line.deductions)}</td>
-                    <td class="text-end fw-medium">${escapeHtml(line.net)}</td>
-                    <td>
-                        <span class="badge bg-${escapeHtml(lineBadgeColor)}">${escapeHtml(line.status)}</span>
-                    </td>
-                </tr>
-            `;
-        }).join('');
+        const columns = [
+            { key: 'employee', label: 'Employee' },
+            { key: 'gross', label: 'Gross' },
+            { key: 'deductions', label: 'Deductions' },
+            { key: 'net', label: 'Net' },
+            { key: 'status', label: 'Status', badge: true }
+        ];
+
+        const rows = lines.map(line => ({
+            employee: `${line.employeeName} (${line.employeeId})`,
+            gross: line.gross,
+            deductions: line.deductions,
+            net: line.net,
+            status: line.status
+        }));
+
+        await renderDataTable('payroll-lines-data-table', columns, rows);
     }
 
     async function loadReview() {
@@ -179,7 +179,7 @@ const PayrollRunReviewPage = (function () {
             const result = await PayrollService.getPayrollRunReview(currentRunId);
             currentRun = result.run;
             renderRunSummary(currentRun);
-            renderEmployeeLines(result.lines);
+            await renderEmployeeLines(result.lines);
             showPageState(STATE.NORMAL);
         } catch (error) {
             console.error('Failed to load payroll run review:', error);
